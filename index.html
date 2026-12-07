@@ -70,7 +70,7 @@ h3{font-size:15px;margin:0 0 6px;font-weight:700}
 .tbody{flex:1;min-width:0}
 .tmeta{display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
 .pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
-.p-Sáng{background:var(--sang);color:var(--sangt)}.p-Ban{background:var(--ngay);color:var(--ngayt)}.p-Tối{background:var(--toi);color:var(--toit)}.p-CN{background:var(--cn);color:var(--cnt)}
+.p-Sáng{background:var(--sang);color:var(--sangt)}.p-Chiều{background:var(--ngay);color:var(--ngayt)}.p-Ban{background:var(--ngay);color:var(--ngayt)}.p-Tối{background:var(--toi);color:var(--toit)}.p-CN{background:var(--cn);color:var(--cnt)}
 .p-type{background:var(--soft);color:var(--acc)}
 .mins{font-size:12px;color:var(--mute)}
 .ttext ul{margin:0;padding-left:18px}
@@ -229,19 +229,16 @@ kbd{font:600 11px "JetBrains Mono",monospace;border:1px solid var(--line2);borde
    ===================================================================== */
 
 /* Mẫu nhiệm vụ: mã → [số phút, nội dung]. Các ý cách nhau bằng " · ".
-   Tiền tố mã: s = Sáng, b = Ban ngày, t = Tối, c = Chủ nhật. */
+   Mã s… = buổi Sáng, b… = Ban ngày (tới 6/12) / Chiều (từ 7/12), t… = Tối, c… = Chủ nhật.
+   Mã dạng s1, b4… là của các tuần đã qua: đừng đổi chữ, chỉ thêm mẫu mới. */
 const TASKS = {
+  /* — các tuần đã qua và ngày thi thử / ngày thi — */
   s1: [60, "Làm quen khung nói: 3 đề Photo + 2 đề Read, Then Speak, ghi âm 40' · Chép 10 lỗi hay mắc vào Sổ lỗi 20'"],
   s2: [100, "THI THỬ: Arno full test – làm như thi thật, không dừng 60' · Ghi điểm vào tab Thi thử, tìm 3 dạng mất điểm nhiều nhất → Sổ lỗi 40'"],
   s3: [120, "Speaking Sample + Listen, Then Speak 2 đề, kỹ thuật 4-3-2 60' · Writing Sample 1 bài 30' · Gemini chấm + Sổ lỗi 30'"],
   s4: [120, "Interactive Speaking 1 bộ (mỗi câu: Trả lời – Vì sao – Ví dụ) 40' · Interactive Listening (Listen and Respond + Summarize) 40' · Write About the Photo ×3 20' · Sổ lỗi 20'"],
   s5: [120, "Ôn khung nói 10' · Speak About the Photo + Read, Then Speak 3 đề (dàn ý 3 ô → nói → nghe lại → nói lại) 50' · Write About the Photo ×3 + Interactive Writing 1 bài 40' · Chữa → Sổ lỗi 20'"],
-  s6: [100, "THI THỬ: DET Practice Test (chính thức, miễn phí) – làm như thi thật, không dừng 60' · Ghi điểm vào tab Thi thử, tìm 3 dạng mất điểm nhiều nhất → Sổ lỗi 40'"],
-  s7: [120, "Speaking bấm giờ như thi: Photo ×3 + Read, Then Speak ×3 → nghe lại theo checklist 60' · Writing bấm giờ: Photo ×3 + Interactive Writing 40' · Chữa → Sổ lỗi 20'"],
-  s8: [120, "Speaking Sample + Listen, Then Speak ×2 bấm giờ, mỗi đề nói 2 lần 50' · Writing Sample bấm giờ 30' · Interactive Listening 1 bộ 20' · Gemini chấm + Sổ lỗi 20'"],
-  s9: [120, "Interactive Speaking full bộ bấm giờ 40' · Interactive Listening ×2 bộ 40' · Write About the Photo ×3 bấm giờ 20' · Sổ lỗi 20'"],
   s10: [100, "THI THỬ: DET Practice Test (chính thức) → quyết định đăng ký – làm như thi thật, không dừng 60' · Ghi điểm vào tab Thi thử, tìm 3 dạng mất điểm nhiều nhất → Sổ lỗi 40'"],
-  s11: [80, "Full phần Speaking + Writing bấm giờ (chỉ phần sản sinh) 50' · Nghe lại, sửa 3 lỗi lớn nhất 30'"],
   s12: [100, "THI THỬ: DET Practice Test (chính thức) – làm như thi thật, không dừng 60' · Ghi điểm vào tab Thi thử, tìm 3 dạng mất điểm nhiều nhất → Sổ lỗi 40'"],
   s13: [60, "Khởi động nhẹ: mỗi dạng nói/viết 1 lượt, không bấm giờ 40' · Kiểm tra máy, mic, phòng, giấy tờ 20'"],
   s14: [75, "THI THẬT DET (khởi động 15' trước: nói 1 đề Photo)"],
@@ -254,18 +251,6 @@ const TASKS = {
   b7: [55, "Sổ Từ 15' · Interactive Reading 1 bài (không bấm giờ) 20' · Read and Complete 20' (ghi câu sai vào Sổ lỗi)"],
   b8: [55, "Sổ Từ 15' · Listen and Type (chép 3 lượt, phân loại lỗi) 20' · Interactive Listening (chỉ nghe + ghi ý) 20' (ghi câu sai vào Sổ lỗi)"],
   b9: [55, "Sổ Từ 15' · Interactive Reading 1 bài (không bấm giờ) 20' · Listen and Type 20' (ghi câu sai vào Sổ lỗi)"],
-  b10: [65, "Sổ Từ 15' · Listen and Type bấm giờ 20' · Read and Complete bấm giờ 20' · Đọc 1 đoạn ngắn, nhặt 3 collocation 10'"],
-  b11: [65, "Sổ Từ 15' · Interactive Reading 1 bài bấm giờ 20' · Fill in the Blanks bấm giờ 20' · Đọc 1 đoạn ngắn, nhặt 3 collocation 10'"],
-  b12: [65, "Sổ Từ 15' · Listen and Type bấm giờ 20' · Fill in the Blanks bấm giờ 20' · Đọc 1 đoạn ngắn, nhặt 3 collocation 10'"],
-  b13: [65, "Sổ Từ 15' · Interactive Reading 1 bài bấm giờ 20' · Read and Complete bấm giờ 20' · Đọc 1 đoạn ngắn, nhặt 3 collocation 10'"],
-  b14: [65, "Sổ Từ 15' · Listen and Type bấm giờ 20' · Interactive Listening (chỉ nghe + ghi ý) bấm giờ 20' · Đọc 1 đoạn ngắn, nhặt 3 collocation 10'"],
-  b15: [65, "Sổ Từ 15' · Interactive Reading 1 bài bấm giờ 20' · Listen and Type bấm giờ 20' · Đọc 1 đoạn ngắn, nhặt 3 collocation 10'"],
-  b16: [45, "Sổ Từ 15' · Bộ hỗn hợp bấm giờ: Listen and Type + Read and Complete 30'"],
-  b17: [45, "Sổ Từ 15' · Bộ hỗn hợp bấm giờ: Interactive Reading 1 bài + Fill in the Blanks 30'"],
-  b18: [45, "Sổ Từ 15' · Bộ hỗn hợp bấm giờ: Listen and Type + Fill in the Blanks 30'"],
-  b19: [45, "Sổ Từ 15' · Bộ hỗn hợp bấm giờ: Interactive Reading 1 bài + Read and Complete 30'"],
-  b20: [45, "Sổ Từ 15' · Bộ hỗn hợp bấm giờ: Listen and Type + Interactive Listening (chỉ nghe + ghi ý) 30'"],
-  b21: [45, "Sổ Từ 15' · Bộ hỗn hợp bấm giờ: Interactive Reading 1 bài + Listen and Type 30'"],
   b22: [15, "Sổ Từ 15' (chỉ ôn)"],
   b23: [25, "Sổ Từ 15' · Listen and Type 10'"],
   t1: [15, "Phá băng: ghi âm 1 đề Speak About the Photo theo khung 3 phần (60s). Không ai nghe, không chấm 15'"],
@@ -278,18 +263,36 @@ const TASKS = {
   t8: [40, "Nói 20' không bấm giờ: Speak About the Photo ×3 – ghi âm → nghe → nói lại · Shadowing 10' câu nghe sai · Viết lại câu đúng trong Sổ lỗi 10'"],
   t9: [40, "Nói 20' không bấm giờ: Read, Then Speak ×3 – ghi âm → nghe → nói lại · Shadowing 10' câu nghe sai · Viết lại câu đúng trong Sổ lỗi 10'"],
   t10: [40, "Nói 20' không bấm giờ: Interactive Speaking 5 câu – ghi âm → nghe → nói lại · Shadowing 10' câu nghe sai · Viết lại câu đúng trong Sổ lỗi 10'"],
-  t11: [45, "Nói 25' bấm giờ: Photo + Read, Then Speak · Shadowing 10' · Sổ lỗi 10'"],
-  t12: [45, "Nói 25' bấm giờ: Interactive Speaking · Shadowing 10' · Sổ lỗi 10'"],
-  t13: [45, "Nói 25' bấm giờ: Speaking Sample + Listen, Then Speak · Shadowing 10' · Sổ lỗi 10'"],
-  t14: [20, "Ôn Sổ lỗi + khung nói 20'"],
-  t15: [25, "Nói 15' bấm giờ (dạng yếu nhất trong bài thi thử) · Sổ lỗi 10'"],
   t16: [20, "Đọc lại Sổ lỗi + khung nói 20'"],
   t17: [10, "Xem lại khung nói 10'. Ngủ sớm"],
   t18: [0, "Nghỉ"],
   t19: [15, "Nhận kết quả → ghi vào tab Thi thử. Nếu cần thi lại: ghi 3 dạng bài yếu nhất"],
   c1: [15, "Sổ Từ 15' (chỉ ôn)"],
   c2: [25, "Sổ Từ 15' (chỉ ôn) · Cập nhật tab Lộ trình: % xong, điều chỉnh tuần sau 10'"],
+  /* — từ 7/12: học toàn thời gian — */
+  s_noi: [125, "Khởi động: đọc to 1 đoạn 5' · Nói đề MỚI, chỉ một lần, bấm giờ như thi (ghi âm): Photo ×2 + Read, Then Speak ×2 + Listen, Then Speak ×1 25' · Chấm bản ghi, chọn 2 câu yếu nhất → gap version → nói lại 30' · Interactive Speaking 1 bộ, một lần (Trả lời – Vì sao – Ví dụ) 20' · Speaking Sample: lần đầu → chữa → nói lại 30' · Ghi tối đa 3 lỗi vào Sổ lỗi 15'"],
+  s_viet: [130, "Viết một lần như thi (bấm giờ thật): Write About the Photo ×3 + Interactive Writing ×1 + Writing Sample ×1 25' · Chấm (Claude/Gemini) → viết lại bản sửa 25' · Interactive Listening 2 bộ, Summarize the Conversation bấm giờ 30' · Chữa 1 bản Summarize, viết lại 15' · Nói một lần: Photo ×2 + Interactive Speaking 3 câu 20' · Ghi tối đa 3 lỗi vào Sổ lỗi 15'"],
+  s_tron: [120, "Nửa đề liên tục, không dừng: Speaking + Writing, mỗi dạng 1 lượt 40' · Nghe lại/đọc lại, sửa 3 lỗi lớn nhất 30' · Interactive Reading 1 bài + Interactive Listening 1 bộ bấm giờ 35' · Sổ lỗi 15'"],
+  s_noi2: [125, "Nói đề MỚI một lần, nối liền như thi: Photo ×2 + Read, Then Speak ×2 + Listen, Then Speak ×2 + Interactive Speaking 1 bộ 35' · Nghe lại theo checklist (đủ 3 ý? câu ngắn? ít từ đệm?), chữa 2 câu yếu nhất → nói lại 30' · Speaking Sample: một lần → chữa → nói lại 30' · Dạng yếu nhất của bài thi thử gần nhất: 2 lượt 15' · Sổ lỗi 15'"],
+  s_viet2: [130, "Viết liền như thi: Write About the Photo ×3 + Interactive Writing + Writing Sample 25' · Chấm → viết lại bản sửa 25' · Interactive Listening 2 bộ + Interactive Reading 1 bài bấm giờ 40' · Chữa 1 bản Summarize 10' · Nói một lần: Photo ×2 + Interactive Speaking 3 câu 15' · Sổ lỗi 15'"],
+  s_ve: [90, "Nói một lần, bấm giờ: mỗi dạng 1 đề mới 30' · Viết một lần: Write About the Photo ×3 + Writing Sample 15' · Chữa 2 lỗi lớn nhất 30' · Sổ lỗi 15'"],
+  b_mock: [60, "Làm lại 2 dạng yếu nhất của bài thi, không bấm giờ, tìm ra vì sao sai 45' · Ghi lỗi vào Sổ lỗi 15'"],
+  b_cx1: [105, "Read and Complete 3 bộ bấm giờ → chép đúng các từ sai 2 lần 30' · Listen and Type 15 câu bấm giờ → chép lại câu sai, gạch chân từ nhỏ/âm cuối 30' · Fill in the Blanks 2 bộ 15' · Sổ Từ chế độ gõ lại (viết đúng chính tả) 15' · Dán các từ sai vào Sổ lỗi (Dán nhiều câu) 15'"],
+  b_cx2: [105, "Fill in the Blanks 3 bộ → chép cả cụm đúng 25' · Listen and Type 15 câu bấm giờ → chép lại câu sai 30' · Interactive Reading 1 bài bấm giờ 20' · Read and Select 2 bộ 10' · Sổ Từ gõ lại 10' · Dán các từ sai vào Sổ lỗi 10'"],
+  b_ht: [100, "Bộ hỗn hợp bấm giờ: Read and Complete + Listen and Type + Fill in the Blanks + Read and Select, mỗi dạng 2 lượt 40' · Chép lại từ/câu sai 20' · Luyện riêng dạng mất điểm nhiều nhất của bài thi thử gần nhất 25' · Sổ Từ gõ lại 15'"],
+  b_t7: [45, "Listen and Type 10 câu + Read and Complete 2 bộ 30' · Sổ Từ gõ lại 15'"],
+  b_ve: [60, "Bộ hỗn hợp bấm giờ: Read and Complete + Listen and Type + Fill in the Blanks 30' · Chép lại từ sai 15' · Sổ Từ gõ lại 15'"],
+  b_nghi: [0, "Nghỉ chiều: ra ngoài, vận động, không học. Nghỉ cũng là một phần của lộ trình"],
+  t_mock: [30, "Ôn Sổ lỗi 20' · Ghi trọng tâm tuần vào ô Tự đánh giá (tab Lộ trình) 10'"],
+  t_on: [40, "Ôn Sổ lỗi (câu đến hạn) 20' · Shadow 5 câu Listen and Type nghe sai 10' · Kể lại 1 câu chuyện trong ngân hàng 12 chuyện, nói một lần 10'"],
+  t_nhe: [30, "Ôn Sổ lỗi 20' · Đọc lại khung nói 10'"],
+  c_cn: [45, "Ngày nghỉ là chính · Ôn Sổ lỗi 20' · Tự đánh giá tuần ở tab Lộ trình: dạng nào lên, dạng nào chưa, tuần sau đổi gì 15' · Sổ Từ 10'"],
 };
+/* Buổi trong ngày. Tuần đã qua dùng SLOTS (Sáng / Ban ngày / Tối); từ 7/12 dùng CA (Sáng / Chiều / Tối). */
+const SLOTS = ["Sáng","Ban ngày","Tối"];
+const CA = ["Sáng","Chiều","Tối"];
+/* Mỗi tuần: days[i] là ngày thứ i kể từ start.
+   Mảng [Sáng, Ban ngày/Chiều, Tối] (0 = trống); một chuỗi đơn = buổi Chủ nhật. */
 const WEEKS = [
   {id: "T0", start: "2026-11-19", phase: "Khởi động", focus: "Phá băng phần nói, lập Sổ lỗi, làm quen khung trả lời",
    days: [[0,"b1","t1"], ["s1","b2","t2"], [0,"b3","t3"], "c1"]},
@@ -297,35 +300,33 @@ const WEEKS = [
    days: [["s2","b4","t4"], [0,"b5","t5"], ["s3","b6","t4"], [0,"b7","t6"], ["s4","b8","t4"], [0,"b9","t7"], "c2"]},
   {id: "T2", start: "2026-11-30", phase: "Giai đoạn 1 · Nền tảng", focus: "Nói theo khung trôi hơn (4-3-2); sửa lỗi gốc ngữ pháp/collocation",
    days: [["s5","b4","t4"], [0,"b5","t8"], ["s3","b6","t4"], [0,"b7","t9"], ["s4","b8","t4"], [0,"b9","t10"], "c2"]},
-  {id: "T3", start: "2026-12-07", phase: "Giai đoạn 1 · Nền tảng", focus: "Củng cố; bắt đầu bấm giờ nhẹ cuối tuần", mock: "DET Practice 7/12",
-   days: [["s6","b4","t4"], [0,"b5","t8"], ["s3","b6","t4"], [0,"b7","t9"], ["s4","b8","t4"], [0,"b9","t10"], "c2"]},
-  {id: "T4", start: "2026-12-14", phase: "Giai đoạn 2 · Tăng tốc", focus: "Tất cả bấm giờ như thi; nói mỗi tối T3-5-7",
-   days: [["s7","b10","t4"], [0,"b11","t11"], ["s8","b12","t4"], [0,"b13","t12"], ["s9","b14","t4"], [0,"b15","t13"], "c2"]},
-  {id: "T5", start: "2026-12-21", phase: "Giai đoạn 2 · Tăng tốc", focus: "Full bộ Interactive Speaking/Listening; checklist khi nghe lại", mock: "Arno 21/12",
-   days: [["s2","b10","t4"], [0,"b11","t11"], ["s8","b12","t4"], [0,"b13","t12"], ["s9","b14","t4"], [0,"b15","t13"], "c2"]},
-  {id: "T6", start: "2026-12-28", phase: "Giai đoạn 2 · Tăng tốc", focus: "Đăng ký thi nếu đạt mốc; bù dạng yếu", mock: "DET Practice 28/12",
-   days: [["s10","b10","t4"], [0,"b11","t11"], ["s8","b12","t4"], [0,"b13","t12"], ["s9","b14","t4"], [0,"b15","t13"], "c2"]},
-  {id: "T7", start: "2027-01-04", phase: "Giai đoạn 2 · Tăng tốc", focus: "Luyện dạng mất điểm nhiều nhất từ 2 bài thi thử", mock: "Arno 4/1",
-   days: [["s2","b10","t4"], [0,"b11","t11"], ["s8","b12","t4"], [0,"b13","t12"], ["s9","b14","t4"], [0,"b15","t13"], "c2"]},
-  {id: "T8", start: "2027-01-11", phase: "Giai đoạn 3 · Về đích", focus: "Thi thử + giảm tải; giữ phong độ", mock: "Arno 11/1, Practice 15/1",
-   days: [["s2","b16","t14"], [0,"b17","t15"], ["s11","b18","t14"], [0,"b19","t15"], ["s12","b20","t14"], [0,"b21","t15"], "c2"]},
-  {id: "T9", start: "2027-01-18", phase: "Giai đoạn 3 · Về đích", focus: "Khởi động nhẹ, thi thật 20/1", mock: "THI THẬT 20/1",
+  {id: "T3", start: "2026-12-07", phase: "Giai đoạn 2 · Chính xác", focus: "Toàn thời gian. Chiều: điền từ + gõ lại câu nghe cho đúng từng chữ. Sáng: nói/viết đề mới chỉ một lần rồi mới chữa", mock: "DET Practice 7/12", slots: CA,
+   days: [["s12","b_mock","t_mock"], ["s_noi","b_cx1","t_on"], ["s_viet","b_nghi","t_nhe"], ["s_noi","b_cx2","t_on"], ["s_viet","b_cx1","t_on"], ["s_tron","b_t7","t_nhe"], "c_cn"]},
+  {id: "T4", start: "2026-12-14", phase: "Giai đoạn 2 · Chính xác", focus: "Giữ nhịp tuần trước; tăng Writing + Summarize; đưa lỗi điền từ vào Sổ lỗi mỗi ngày", mock: "Arno 14/12", slots: CA,
+   days: [["s2","b_mock","t_mock"], ["s_noi","b_cx1","t_on"], ["s_viet","b_nghi","t_nhe"], ["s_noi","b_cx2","t_on"], ["s_viet","b_cx1","t_on"], ["s_tron","b_t7","t_nhe"], "c_cn"]},
+  {id: "T5", start: "2026-12-21", phase: "Giai đoạn 3 · Như thi thật", focus: "Nói/viết liền mạch như thi; chiều luyện dạng mất điểm nhiều nhất từ bài thi thử", mock: "Arno 21/12", slots: CA,
+   days: [["s2","b_mock","t_mock"], ["s_noi2","b_ht","t_on"], ["s_viet2","b_nghi","t_nhe"], ["s_noi2","b_cx1","t_on"], ["s_viet2","b_ht","t_on"], ["s_tron","b_t7","t_nhe"], "c_cn"]},
+  {id: "T6", start: "2026-12-28", phase: "Giai đoạn 3 · Như thi thật", focus: "Quyết định đăng ký 28/12; nghỉ chiều 1/1", mock: "DET Practice 28/12", slots: CA,
+   days: [["s10","b_mock","t_mock"], ["s_noi2","b_ht","t_on"], ["s_viet2","b_nghi","t_nhe"], ["s_noi2","b_cx1","t_on"], ["s_viet2","b_nghi","t_nhe"], ["s_tron","b_t7","t_nhe"], "c_cn"]},
+  {id: "T7", start: "2027-01-04", phase: "Giai đoạn 3 · Như thi thật", focus: "Chỉ dồn vào 2–3 dạng còn thấp nhất; giữ phần đã mạnh bằng bộ hỗn hợp", mock: "Arno 4/1", slots: CA,
+   days: [["s2","b_mock","t_mock"], ["s_noi2","b_ht","t_on"], ["s_viet2","b_nghi","t_nhe"], ["s_noi2","b_cx1","t_on"], ["s_viet2","b_ht","t_on"], ["s_tron","b_t7","t_nhe"], "c_cn"]},
+  {id: "T8", start: "2027-01-11", phase: "Giai đoạn 4 · Về đích", focus: "Giảm tải ~30%, ngủ đủ; 2 bài thi thử để chốt phong độ", mock: "Arno 11/1, Practice 15/1", slots: CA,
+   days: [["s2","b_mock","t_mock"], ["s_ve","b_ve","t_on"], ["s_ve","b_nghi","t_nhe"], ["s_ve","b_ve","t_on"], ["s12","b_mock","t_mock"], [0,"b_ve","t_nhe"], "c_cn"]},
+  {id: "T9", start: "2027-01-18", phase: "Giai đoạn 4 · Về đích", focus: "Khởi động nhẹ, thi thật 20/1", mock: "THI THẬT 20/1", slots: CA,
    days: [["s13","b22","t16"], [0,"b23","t17"], ["s14",0,0], [0,0,"t18"], [0,0,"t19"]]},
 ];
-/* Mỗi tuần: days[i] là ngày thứ i kể từ start.
-   Mảng [Sáng, Ban ngày, Tối] (0 = trống); một chuỗi đơn = buổi Chủ nhật. */
 
-const MOCKS = [{"id": "m1", "d": "2026-11-23", "src": "Arno full test", "note": "Chẩn đoán – chỉ là dữ liệu"}, {"id": "m2", "d": "2026-12-07", "src": "DET Practice Test", "note": ""}, {"id": "m3", "d": "2026-12-21", "src": "Arno full test", "note": ""}, {"id": "m4", "d": "2026-12-28", "src": "DET Practice Test", "note": "Mốc quyết định đăng ký"}, {"id": "m5", "d": "2027-01-04", "src": "Arno full test", "note": ""}, {"id": "m6", "d": "2027-01-11", "src": "Arno full test", "note": ""}, {"id": "m7", "d": "2027-01-15", "src": "DET Practice Test", "note": ""}, {"id": "m8", "d": "2027-01-20", "src": "THI THẬT", "note": ""}];
-const CHECKPOINTS = [{"d": "2026-11-23", "title": "Thi thử chẩn đoán", "fail": "Không có \"chưa đạt\": chỉ ghi điểm, không tự phán xét", "pass": "Có đủ điểm 4 kỹ năng"}, {"d": "2026-12-07", "title": "Hết giai đoạn 1", "fail": "Kéo dài giai đoạn 1 thêm 1 tuần cho phần nói; giảm Writing xuống 1 buổi/tuần", "pass": "Nói đủ 3 phần của khung mà không rối ở ~8/10 đề; xong ≥80% nhiệm vụ"}, {"d": "2026-12-21", "title": "Giữa giai đoạn 2", "fail": "Tăng buổi tối T3-5-7 lên 60′, thêm 15′ nói", "pass": "Arno ≥115, Speaking tự chấm ≥100"}, {"d": "2026-12-28", "title": "Quyết định đăng ký", "fail": "Lùi ngày thi 1–2 tuần nếu hạn nộp hồ sơ cho phép", "pass": "Practice Test ≥115 hoặc Arno ≥118"}, {"d": "2027-01-11", "title": "Về đích", "fail": "Tuần 8 chỉ luyện 2 dạng mất điểm nhiều nhất", "pass": "2 bài thi thử liên tiếp ≥120"}];
-const METHODS = [{"k": "Speak About the Photo", "p": "Nói được vài câu rồi rối", "h": "Lúc chuẩn bị chỉ ghi 3 ô từ khóa. Ghi âm → nghe lại → nói lại cùng đề", "t": "Tổng quan 1 câu → 3 chi tiết theo một hướng (trái→phải hoặc gần→xa) → đoán bối cảnh/cảm xúc → 1 câu chốt"}, {"k": "Read, Then Speak · Listen, Then Speak · Speaking Sample", "p": "Không sắp xếp được ý, càng nói càng rối", "h": "Kỹ thuật 4-3-2: nói cùng một đề 3 lần, mỗi lần ngắn hơn (90s → 60s → 45s). Lần sau gọn và mạch lạc hơn lần trước", "t": "Trả lời thẳng → Lý do 1 + ví dụ → Lý do 2 + ví dụ → chốt lại. Dùng cố định một bộ từ nối: First of all… / For example… / On top of that… / So overall…"}, {"k": "Interactive Speaking", "p": "Áp lực, không biết nói gì thêm", "h": "Mỗi câu đúng 3 nhịp, luyện tới mức phản xạ", "t": "Trả lời – Vì sao – Ví dụ cụ thể (tên, thời gian, nơi chốn). Bí thì dùng câu đệm: \"That's an interesting question. I'd say…\""}, {"k": "Phần nói nói chung", "p": "Không thoải mái khi nói, khó bắt đầu", "h": "Mức tối thiểu: 1 bản ghi/ngày, không ai nghe. Chỉ nghe lại 1 lần để tìm đúng 1 lỗi. Tính số bản ghi trong tuần, không chấm điểm", "t": "Trong 30s chuẩn bị luôn viết ra 3 từ khóa; nhìn vào đó mà nói"}, {"k": "Listen and Type", "p": "Gặp từ lạ là mất cả câu", "h": "Chép chính tả 3 lượt: (1) nghe và gõ, (2) nghe lại và sửa, (3) xem đáp án, phân loại lỗi: từ mới / nối âm / từ nhỏ (a, the, -s, -ed). Từ mới → Sổ Từ; buổi tối shadow lại câu đó", "t": "Đừng dừng ở chỗ không nghe được: giữ khung câu, gõ phần còn lại, rồi đoán chỗ trống theo ngữ pháp (mạo từ, số nhiều, thì)"}, {"k": "Fill in the Blanks · Read and Complete · Complete the Sentences", "p": "Biết từ mà không nghĩ ra; hoặc không biết từ", "h": "Học collocation theo cả cụm/câu trong Sổ Từ, ôn ở chế độ gõ lại (nhớ chủ động). Mỗi ngày đọc 10' và nhặt 3 cụm", "t": "Trước khi đoán, xác định từ loại cần điền và nhìn từ đứng trước/sau; kiểm tra số ít/nhiều và thì"}, {"k": "Writing (Photo, Interactive, Sample)", "p": "Sai mạo từ, giới từ, thì, collocation", "h": "Giữ phong độ; Gemini chấm, chép lỗi vào Sổ lỗi", "t": "Soát 4 điểm trước khi nộp: thì hiện tại khi tả ảnh · a/an/the · giới từ · chính tả từ thông dụng"}, {"k": "Sổ lỗi", "p": "Ghi nhiều mà không biết ôn sao cho hết", "h": "Không ôn cả sổ. Mỗi ngày chỉ ôn các câu đến hạn, tối đa 20 câu (~10′). Che đáp án, tự sửa câu sai, rồi mới xem. Nhớ chắc → câu đó giãn ra 2, 4, 8, 16, 32 ngày; quên → mai gặp lại", "t": "Ghi lỗi kèm 1 dòng \"vì sao sai\" (quy tắc). Ôn quy tắc giúp sửa cả nhóm lỗi, không chỉ một câu"}, {"k": "Thi thử", "p": "Sợ thi thử", "h": "Coi là dữ liệu, không phải bản án. Chỉ ghi điểm + 3 dạng mất điểm nhiều nhất", "t": "So với chính mình lần trước, không so với 120"}];
+const MOCKS = [{"id": "m1", "d": "2026-11-23", "src": "Arno full test", "note": "Chẩn đoán"}, {"id": "m2", "d": "2026-12-07", "src": "DET Practice Test", "note": "Đo lại sau 2 tuần, so với 110"}, {"id": "m3", "d": "2026-12-14", "src": "Arno full test", "note": ""}, {"id": "m4", "d": "2026-12-21", "src": "Arno full test", "note": "Giữa chặng"}, {"id": "m5", "d": "2026-12-28", "src": "DET Practice Test", "note": "Mốc quyết định đăng ký"}, {"id": "m6", "d": "2027-01-04", "src": "Arno full test", "note": ""}, {"id": "m7", "d": "2027-01-11", "src": "Arno full test", "note": ""}, {"id": "m8", "d": "2027-01-15", "src": "DET Practice Test", "note": "Bài thử cuối"}, {"id": "m9", "d": "2027-01-20", "src": "THI THẬT", "note": ""}];
+const CHECKPOINTS = [{"d": "2026-11-23", "title": "Thi thử chẩn đoán", "pass": "Có đủ điểm 4 kỹ năng", "fail": "Không có \"chưa đạt\": chỉ ghi điểm"}, {"d": "2026-12-07", "title": "Đo lại sau 2 tuần", "pass": "Practice ≥110 (giữ mốc), có điểm từng kỹ năng để so", "fail": "Không tăng giờ học. Chỉ đổi trọng tâm chiều sang 2 dạng mất điểm nhiều nhất"}, {"d": "2026-12-21", "title": "Giữa chặng", "pass": "Arno ≥115; nói đề mới lần đầu ≥105", "fail": "Chiều đổi Interactive Reading sang thêm 1 bộ Listen and Type + Read and Complete; giữ nguyên chiều thứ Tư nghỉ"}, {"d": "2026-12-28", "title": "Quyết định đăng ký", "pass": "Practice ≥115 hoặc Arno ≥118 → mua bài thi (từ 30/12 để ngày 20/1 vẫn nằm trong hạn 21 ngày)", "fail": "Lùi ngày thi 1–2 tuần nếu hạn nộp hồ sơ cho phép, giữ nguyên nhịp học"}, {"d": "2027-01-11", "title": "Về đích", "pass": "2 bài thi thử liên tiếp ≥118", "fail": "Tuần 8 chỉ luyện 2 dạng thấp nhất; không học thêm buổi tối"}];
+const METHODS = [{"k": "Nói đề mới, chỉ một lần", "p": "Bản luyện tốt nhưng gặp đề mới thì tụt (lần đầu 95–100)", "h": "Mỗi sáng: đề chưa gặp, bấm giờ, nói đúng một lần và ghi âm. Sau đó mới chấm, viết gap version cho 2 câu yếu nhất và nói lại. Đếm điểm lần đầu, không đếm bản đã luyện", "t": "Câu ngắn, mỗi câu một ý. Dùng lại câu chuyện trong ngân hàng 12 chuyện. Khi mệt: giữ từ đơn giản thay vì cố từ khó"}, {"k": "Speak About the Photo", "p": "Nói được vài câu rồi rối", "h": "Lúc chuẩn bị chỉ ghi 3 ô từ khóa. Ghi âm → nghe lại → nói lại cùng đề", "t": "Tổng quan 1 câu → 3 chi tiết theo một hướng (trái→phải hoặc gần→xa) → đoán bối cảnh/cảm xúc → 1 câu chốt"}, {"k": "Read, Then Speak · Listen, Then Speak · Speaking Sample", "p": "Không sắp xếp được ý, càng nói càng rối", "h": "Kỹ thuật 4-3-2: nói cùng một đề 3 lần, mỗi lần ngắn hơn (90s → 60s → 45s). Lần sau gọn và mạch lạc hơn lần trước", "t": "Trả lời thẳng → Lý do 1 + ví dụ → Lý do 2 + ví dụ → chốt lại. Dùng cố định một bộ từ nối: First of all… / For example… / On top of that… / So overall…"}, {"k": "Interactive Speaking", "p": "Áp lực, không biết nói gì thêm", "h": "Mỗi câu đúng 3 nhịp, luyện tới mức phản xạ", "t": "Trả lời – Vì sao – Ví dụ cụ thể (tên, thời gian, nơi chốn). Bí thì dùng câu đệm: \"That's an interesting question. I'd say…\""}, {"k": "Phần nói nói chung", "p": "Không thoải mái khi nói, khó bắt đầu", "h": "Mức tối thiểu: 1 bản ghi/ngày, không ai nghe. Chỉ nghe lại 1 lần để tìm đúng 1 lỗi. Tính số bản ghi trong tuần, không chấm điểm", "t": "Trong 30s chuẩn bị luôn viết ra 3 từ khóa; nhìn vào đó mà nói"}, {"k": "Listen and Type", "p": "Gặp từ lạ là mất cả câu", "h": "Chép chính tả 3 lượt: (1) nghe và gõ, (2) nghe lại và sửa, (3) xem đáp án, phân loại lỗi: từ mới / nối âm / từ nhỏ (a, the, -s, -ed). Từ mới → Sổ Từ; buổi tối shadow lại câu đó", "t": "Đừng dừng ở chỗ không nghe được: giữ khung câu, gõ phần còn lại, rồi đoán chỗ trống theo ngữ pháp (mạo từ, số nhiều, thì)"}, {"k": "Fill in the Blanks · Read and Complete · Complete the Sentences", "p": "Biết từ mà không nghĩ ra; hoặc không biết từ", "h": "Học collocation theo cả cụm/câu trong Sổ Từ, ôn ở chế độ gõ lại (nhớ chủ động). Mỗi ngày đọc 10' và nhặt 3 cụm", "t": "Trước khi đoán, xác định từ loại cần điền và nhìn từ đứng trước/sau; kiểm tra số ít/nhiều và thì"}, {"k": "Writing (Photo, Interactive, Sample)", "p": "Sai mạo từ, giới từ, thì, collocation", "h": "Viết một lần như thi trước, rồi mới chấm và viết lại bản sửa. 2 buổi sáng/tuần + 1 nửa đề thứ Bảy", "t": "Soát 4 điểm trước khi nộp: thì hiện tại khi tả ảnh · a/an/the · giới từ · chính tả từ thông dụng"}, {"k": "Summarize the Conversation", "p": "Dao động 75–115 tùy độ khó", "h": "2 bộ mỗi buổi sáng viết. Viết 3 câu: ai cần gì → vấn đề → cách giải quyết/bước tiếp theo", "t": "Chỉ ghi ý chính, bỏ lời chào, chi tiết phụ và câu hỏi lặp"}, {"k": "Sổ lỗi", "p": "Ghi nhiều mà không biết ôn sao cho hết", "h": "Không ôn cả sổ. Mỗi ngày chỉ ôn câu đến hạn, tối đa 30 câu (chỉnh được ở tab Sổ lỗi). Che đáp án, tự sửa, rồi mới xem. Nhớ chắc → giãn 2, 4, 8, 16, 32 ngày; quên → mai gặp lại. Câu dài: bấm Nhớ chắc nếu sửa đúng chỗ sai chính, không cần thuộc nguyên văn", "t": "Ưu tiên ghi lỗi ngắn: một từ viết sai, một cụm sai giới từ (apologize to, curious about). Câu nói dài thì cắt ra đúng cụm bị sai"}, {"k": "Học toàn thời gian không cạn sức", "p": "Chất lượng cuối buổi giảm rõ", "h": "Khối 25′ học + 5′ nghỉ, sau 4 khối nghỉ 20′. Tối đa ~4,5 giờ/ngày. Chiều thứ Tư và Chủ nhật nghỉ. Bỏ buổi Chiều khi mệt, không bỏ buổi Sáng", "t": "Việc khó (nói/viết lần đầu) để buổi sáng, việc chép/ôn để chiều tối. Ngủ đủ quan trọng hơn thêm 1 bộ bài"}, {"k": "Thi thử", "p": "Sợ thi thử", "h": "Coi là dữ liệu, không phải bản án. Chỉ ghi điểm + 3 dạng mất điểm nhiều nhất", "t": "So với chính mình lần trước, không so với 120"}];
 const ERRTYPES = ["Collocation","Dạng từ","Thì","Mạo từ","Giới từ","Cấu trúc câu","Từ mới","Nghe không ra","Chính tả","Sắp xếp ý (nói)"];
 const QTYPES = ["Read and Select","Fill in the Blanks","Read and Complete","Listen and Type","Interactive Reading","Interactive Listening","Write About the Photo","Interactive Writing","Writing Sample","Speak About the Photo","Read, Then Speak","Listen, Then Speak","Speaking Sample","Interactive Speaking"];
 const DOW = ["CN","T2","T3","T4","T5","T6","T7"];
-const SLOTS = ["Sáng","Ban ngày","Tối"];
 const BASELINE = {date:"2026-09-28",src:"Arno (mốc ban đầu)",r:105,w:130,l:115,s:105};
 
 /* Ôn tập ngắt quãng: hộp 0–5. Nhớ chắc → lên 1 hộp, ôn lại sau INTV[hộp] ngày. */
-const DAILY = 20;                 // số câu tối đa nên ôn mỗi ngày
+const DAILY_DEFAULT = 30;         // số câu tối đa nên ôn mỗi ngày (chỉnh ở tab Sổ lỗi)
+const dailyCap = ()=>state.settings.daily||DAILY_DEFAULT;
 const INTV = [1,2,4,8,16,32];
 const MAXBOX = 5;
 
@@ -355,7 +356,7 @@ for(const w of WEEKS){
     const d=addDays(w.start,i);
     const push=(slot,k)=>{const [m,t]=TASKS[k];PLAN.push({d,slot,t,m,w:w.id})};
     if(typeof day==="string")push("CN",day);
-    else day.forEach((k,j)=>{if(k)push(SLOTS[j],k)});
+    else day.forEach((k,j)=>{if(k)push((w.slots||SLOTS)[j],k)});
   });
 }
 const tid = r=>r.d+"|"+r.slot;
@@ -373,7 +374,7 @@ const tid = r=>r.d+"|"+r.slot;
    }
    ===================================================================== */
 const LS_KEY="det120v2", LS_OLD="det120", LS_BAK="det120.bak-v1", LS_PREFS="det120.prefs";
-function emptyState(){return {v:2,settings:{examDate:"2027-01-20"},plan:{done:{},notes:{}},mocks:{},errors:[],log:{}}}
+function emptyState(){return {v:2,settings:{examDate:"2027-01-20",daily:0},plan:{done:{},notes:{}},mocks:{},errors:[],log:{}}}
 let state=emptyState();
 
 /* Đọc mọi dạng lỗi đã từng lưu: bản cũ {q,type,w,r}, bản thử {category,text,review}, bản mới. */
@@ -401,6 +402,7 @@ function migrate(raw){
   if(!raw||typeof raw!=="object")return s;
   if(raw.v===2){
     s.settings.examDate=raw.settings?.examDate||s.settings.examDate;
+    s.settings.daily=Number(raw.settings?.daily)||0;
     s.plan.done=raw.plan?.done||{};s.plan.notes=raw.plan?.notes||{};
     s.mocks=raw.mocks||{};s.log=raw.log||{};
   }else{
@@ -514,7 +516,7 @@ const STATUS={new:"Mới",learning:"Đang nhớ",done:"Đã thuộc"};
 const errStatus=e=>e.box>=MAXBOX?"done":(e.reps?"learning":"new");
 function dueErrors(){const t=todayISO();return state.errors.filter(e=>e.due<=t).sort((a,b)=>a.due.localeCompare(b.due)||a.box-b.box||a.created.localeCompare(b.created))}
 const logToday=()=>state.log[todayISO()]||{n:0,ok:0};
-function plan4Today(){const due=dueErrors().length;const left=Math.max(0,DAILY-logToday().n);return {due,left,goal:Math.min(due,left)}}
+function plan4Today(){const due=dueErrors().length;const left=Math.max(0,dailyCap()-logToday().n);return {due,left,goal:Math.min(due,left)}}
 function nextDueDate(){const t=todayISO();let m=null;for(const e of state.errors)if(e.due>t&&(!m||e.due<m))m=e.due;return m}
 function schedule(e,g){
   if(g==="again")return {box:0,days:1};
@@ -594,7 +596,7 @@ function vToday(){
   <div class="dayhead"><h2>${dLab} <span class="muted" style="font-weight:600;font-size:14px">· ${esc(w.phase)}</span></h2>
    <div class="navbtns"><button class="btn sm" data-nav="-1" aria-label="Ngày trước">←</button>${viewDate!==t?'<button class="btn sm" data-nav="0">Hôm nay</button>':""}<button class="btn sm" data-nav="1" aria-label="Ngày sau">→</button></div></div>
   ${rows.length?rows.map(r=>taskCard(r,goal)).join(""):'<div class="card empty">Không có nhiệm vụ cho ngày này.</div>'}
-  <div class="note" style="margin-top:14px"><b>Ngày mệt?</b> Chỉ cần Sổ Từ 15′ + 1 bản ghi âm là vẫn giữ chuỗi. Trọng tâm tuần này: ${esc(w.focus)}.</div>`;
+  <div class="note" style="margin-top:14px"><b>Ngày mệt?</b> Làm buổi Sáng, bỏ buổi Chiều, vẫn ôn Sổ lỗi. Học theo khối 25′ + nghỉ 5′. Trọng tâm tuần này: ${esc(w.focus)}.</div>`;
 }
 function vPlan(){
   const t=todayISO();let out="",lastPhase="";
@@ -631,7 +633,7 @@ function vScores(){
   <tr class="muted"><td class="mono">28/09</td><td>${esc(BASELINE.src)}<div style="font-size:12px">Tự đánh giá Speaking ~80–90</div></td><td>—</td><td class="mono">${BASELINE.r}</td><td class="mono">${BASELINE.w}</td><td class="mono">${BASELINE.l}</td><td class="mono">${BASELINE.s}</td></tr>${rows}</tbody></table>
   <div class="muted" style="font-size:12px;margin-top:8px">Đề Practice chính thức chỉ cho khoảng điểm: ghi số giữa khoảng vào ô Overall.</div></div>
   <div class="row2" style="margin-top:12px"><div class="card"><label class="f" for="examDate">Ngày thi dự kiến</label><input class="txt" type="date" id="examDate" value="${esc(state.settings.examDate)}"><div class="muted" style="font-size:12px;margin-top:6px">Đổi ngày ở đây để cập nhật đếm ngược. Lịch chi tiết vẫn theo mốc 20/1 cho tới khi được sắp lại.</div></div>
-  <div class="card"><h3>Đăng ký thi</h3><div style="font-size:14px">Quyết định ngày <b>28/12</b> sau bài Practice Test. Đã mua bài thi thì phải bắt đầu làm trong vòng 21 ngày.</div></div></div>
+  <div class="card"><h3>Đăng ký thi</h3><div style="font-size:14px">Quyết định ngày <b>28/12</b> sau bài Practice Test. Đã mua bài thi thì phải làm trong vòng 21 ngày, nên mua từ <b>30/12</b> trở đi để thi ngày 20/1.</div></div></div>
   <h2>Mốc kiểm tra</h2><div class="card">${cps}</div>`;
 }
 
@@ -707,6 +709,7 @@ function vErrors(){
   return `${reviewCTA(false)}
   ${E.length?`<div class="card" style="margin-top:12px"><div class="kpi"><div class="lab">Tiến độ ${E.length} lỗi</div></div>
    <div class="seg" aria-hidden="true"><i class="s-done" style="width:${pct("done")}%"></i><i class="s-learning" style="width:${pct("learning")}%"></i><i class="s-new" style="width:${pct("new")}%"></i></div>
+   <div class="hint" style="margin:0 0 10px">Mỗi ngày ôn tối đa: <span class="chips" style="display:inline-flex;vertical-align:middle">${[20,30,40].map(n=>`<button class="chip ${dailyCap()===n?"on":""}" data-daily="${n}">${n} câu</button>`).join("")}</span></div>
    <div class="legend"><span style="--c:var(--ok)">Đã thuộc <b class="mono">${cnt.done}</b></span><span style="--c:var(--acc)">Đang nhớ <b class="mono">${cnt.learning}</b></span><span style="--c:var(--line2)">Mới <b class="mono">${cnt.new}</b></span></div>
    ${types.length?`<div class="hint" style="margin:12px 0 6px">Hay sai nhất (bấm để lọc, rồi có thể ôn riêng nhóm đó):</div><div class="chips">${types.slice(0,6).map(k=>`<button class="chip ${ef.type===k?"on":""}" data-ety="${esc(k)}">${esc(k)}<b>${byType[k]}</b></button>`).join("")}</div>`:""}
   </div>`:""}
@@ -850,6 +853,7 @@ document.addEventListener("click",e=>{
   if(n=c("[data-fmode]")){draft.mode=n.dataset.fmode;render();const f=$(draft.mode==="one"?"#fWrong":"#fBulk");if(f)f.focus();return}
   if(n=c("[data-ftype]")){prefs.type=n.dataset.ftype;savePrefs();n.parentElement.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===n));return}
   if(n=c("[data-edtype]")){editDraft.type=n.dataset.edtype;n.parentElement.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===n));return}
+  if(n=c("[data-daily]")){state.settings.daily=Number(n.dataset.daily);changed();render();toast(`Mỗi ngày ôn tối đa ${n.dataset.daily} câu`);return}
   if(n=c("[data-est]")){ef.status=n.dataset.est;ef.limit=40;render();return}
   if(n=c("[data-ety]")){ef.type=ef.type===n.dataset.ety?"all":n.dataset.ety;ef.limit=40;render();$("#errQ")?.scrollIntoView({block:"center"});return}
   if(c("[data-more]")){ef.limit+=40;renderErrList();return}
