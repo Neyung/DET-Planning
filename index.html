@@ -201,6 +201,12 @@ kbd{font:600 11px "JetBrains Mono",monospace;border:1px solid var(--line2);borde
 .sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .sumgrid div{border-radius:12px;padding:12px;text-align:center;font-size:13px;font-weight:600}
 .sumgrid b{display:block;font:800 24px "JetBrains Mono",monospace}
+.st-s{font-weight:700;font-size:17px;margin:4px 0}
+.topic{margin-top:8px;padding:8px 12px;border-left:3px solid var(--acc);background:var(--bg);border-radius:6px;font-style:italic}
+.check{margin-top:10px;font-size:14px;color:var(--mute)}
+.mine{margin-top:8px;font-size:14px}.mine div{margin-top:2px}
+.p-mode{background:var(--acc);color:var(--onacc)}
+textarea.txt{width:100%;resize:vertical;font:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -212,6 +218,7 @@ kbd{font:600 11px "JetBrains Mono",monospace;border:1px solid var(--line2);borde
     <a href="#plan" data-v="plan">Lộ trình 9 tuần</a>
     <a href="#scores" data-v="scores">Thi thử & mốc</a>
     <a href="#errors" data-v="errors">Sổ lỗi <span class="badge" id="navDue"></span></a>
+    <a href="#structs" data-v="structs">Sổ cấu trúc <span class="badge" id="navSDue"></span></a>
     <a href="#methods" data-v="methods">Phương pháp</a>
   </nav>
 </div></header>
@@ -284,7 +291,7 @@ const TASKS = {
   b_ve: [60, "Bộ hỗn hợp bấm giờ: Read and Complete + Listen and Type + Fill in the Blanks 30' · Chép lại từ sai 15' · Sổ Từ gõ lại 15'"],
   b_nghi: [0, "Nghỉ chiều: ra ngoài, vận động, không học. Nghỉ cũng là một phần của lộ trình"],
   t_mock: [30, "Ôn Sổ lỗi 20' · Ghi trọng tâm tuần vào ô Tự đánh giá (tab Lộ trình) 10'"],
-  t_on: [40, "Ôn Sổ lỗi (câu đến hạn) 20' · Shadow 5 câu Listen and Type nghe sai 10' · Kể lại 1 câu chuyện trong ngân hàng 12 chuyện vào ELSA Speech Analyzer, nói một lần; từ bị báo đỏ → Sổ lỗi loại Phát âm 10'"],
+  t_on: [40, "Ôn Sổ lỗi (câu đến hạn) 15' · Sổ cấu trúc 5' · Shadow 5 câu Listen and Type nghe sai 10' · Kể lại 1 câu chuyện trong ngân hàng 12 chuyện vào ELSA Speech Analyzer, nói một lần; từ bị báo đỏ → Sổ lỗi loại Phát âm 10'"],
   t_nhe: [30, "Ôn Sổ lỗi 20' · Đọc lại khung nói 10'"],
   c_cn: [45, "Ngày nghỉ là chính · Ôn Sổ lỗi 20' · Tự đánh giá tuần ở tab Lộ trình: dạng nào lên, dạng nào chưa, tuần sau đổi gì 15' · Sổ Từ 10'"],
   /* — từ 14/12: phẫu thuật cổ tay phải, học không cần tay phải rồi gõ lại dần — */
@@ -296,7 +303,7 @@ const TASKS = {
   h_nghe: [75, "Listen and Type kiểu nói chính tả, không gõ: nghe câu → nói to lại nguyên câu → xem đáp án, so từng từ, đánh dấu từ nhỏ/âm cuối bị mất, 15 câu 25' · Từ nghe nhầm: gõ từ đúng và từ bị nhầm sang (vd. side/sign) vào ELSA, nói từng từ đến khi xanh hết, chú ý chỗ khác nhau 10' · Interactive Listening 1 bộ, chọn đáp án bằng chuột tay trái 20' · Read and Select 2 bộ + Interactive Reading 1 bài, bỏ qua câu phải gõ 20'"],
   h_doc: [75, "Read and Complete + Fill in the Blanks kiểu nói, không gõ: đọc đoạn, nói to từ hoàn chỉnh rồi mới xem đáp án, mỗi dạng 3 bộ 30' · Đọc to cả cụm đúng của các từ sai 10' · Interactive Reading 1 bài bấm giờ 20' · Sổ Từ (chỉ ôn, tay trái) 15'"],
   h_t7: [60, "Nửa đề phần Nói, liền mạch như thi: mỗi dạng Nói 1 lượt 25' · Nghe lại, sửa 2 lỗi lớn nhất, nói lại 20' · Sổ Từ (chỉ ôn) 15'"],
-  h_on: [30, "Ôn Sổ lỗi bằng tay trái, chỉ câu đến hạn 20' · Kể lại 1 câu chuyện trong ngân hàng 12 chuyện vào ELSA Speech Analyzer, nói một lần 10'"],
+  h_on: [30, "Ôn Sổ lỗi, chỉ câu đến hạn 15' · Sổ cấu trúc: thử thách các cấu trúc đến hạn 5' · Kể lại 1 câu chuyện trong ngân hàng 12 chuyện vào ELSA Speech Analyzer, nói một lần 10'"],
   h_nhe: [20, "Ôn Sổ lỗi bằng tay trái; hết giờ thì dừng dù chưa hết câu 20'"],
   x_kham: [0, "Tái khám tổng quát. Không học buổi này"],
   x_tay: [0, "Tái khám tay. Hỏi bác sĩ: khi nào được gõ phím/dùng chuột tay phải, mỗi lần gõ bao lâu, ngồi làm bài liền 1 giờ được chưa. Xin giấy xác nhận chấn thương (cần khi xin hỗ trợ lúc thi hoặc dời lịch). Ghi câu trả lời vào ô Tự đánh giá ở tab Lộ trình"],
@@ -333,7 +340,7 @@ const WEEKS = [
 
 const MOCKS = [{"id": "m1", "d": "2026-11-23", "src": "Arno full test", "note": "Chẩn đoán"}, {"id": "m2", "d": "2026-12-07", "src": "DET Practice Test", "note": "Đo lại sau 2 tuần, so với 110"}, {"id": "m3", "d": "2027-01-04", "src": "Arno full test", "note": "Bài đầu sau mổ; tay chưa gõ hết sức thì chỉ coi là dữ liệu"}, {"id": "m4", "d": "2027-01-08", "src": "DET Practice Test", "note": "Sau ~1 tuần gõ lại"}, {"id": "m5", "d": "2027-01-15", "src": "DET Practice Test", "note": "Bài thử cuối"}, {"id": "m6", "d": "2027-01-20", "src": "THI THẬT", "note": "Hoặc ngày thi mới nếu dời"}];
 const CHECKPOINTS = [{"d": "2026-11-23", "title": "Thi thử chẩn đoán", "pass": "Có đủ điểm 4 kỹ năng", "fail": "Không có \"chưa đạt\": chỉ ghi điểm"}, {"d": "2026-12-07", "title": "Đo lại sau 2 tuần", "pass": "Practice ≥110 (giữ mốc), có điểm từng kỹ năng để so", "fail": "Không tăng giờ học. Chỉ đổi trọng tâm chiều sang 2 dạng mất điểm nhiều nhất"}, {"d": "2026-12-29", "title": "Tái khám tay → quyết định ngày thi", "pass": "Bác sĩ cho gõ phím lại và ngồi làm bài 1 giờ được trước ~5/1 → 30/12 mua bài thi cho 20/1 (vẫn trong hạn 21 ngày); đọc yêu cầu thiết bị: quét phòng, quét tai, ứng dụng điện thoại", "fail": "Chưa được gõ hoặc gõ còn đau → chưa mua bài thi. Dời ngày thi nếu hạn nộp hồ sơ cho phép. Nếu buộc phải thi sớm: đọc mục Accommodations (hỗ trợ cho thí sinh) trên trang DET và gửi yêu cầu kèm giấy bác sĩ càng sớm càng tốt, trước khi mua bài thi"}, {"d": "2027-01-08", "title": "Thử sau khi gõ lại", "pass": "Practice ≥115", "fail": "Tuần 8 chỉ luyện 2 dạng thấp nhất, không thêm giờ. Dưới 110 hoặc tay mỏi giữa bài → cân nhắc dời thi"}, {"d": "2027-01-15", "title": "Về đích", "pass": "Practice ≥118, làm hết bài không đau tay", "fail": "Vẫn thi nếu đã mua; coi đây là lần 1, sau thi ghi 3 dạng yếu nhất để thi lại"}];
-const METHODS = [{"k": "Nói đề mới, chỉ một lần", "p": "Bản luyện tốt nhưng gặp đề mới thì tụt (lần đầu 95–100)", "h": "Mỗi sáng: đề chưa gặp, bấm giờ, nói đúng một lần và ghi âm. Sau đó mới chấm, viết gap version cho 2 câu yếu nhất và nói lại. Đếm điểm lần đầu, không đếm bản đã luyện", "t": "Câu ngắn, mỗi câu một ý. Dùng lại câu chuyện trong ngân hàng 12 chuyện. Khi mệt: giữ từ đơn giản thay vì cố từ khó"}, {"k": "Speak About the Photo", "p": "Nói được vài câu rồi rối", "h": "Lúc chuẩn bị chỉ ghi 3 ô từ khóa. Ghi âm → nghe lại → nói lại cùng đề", "t": "Tổng quan 1 câu → 3 chi tiết theo một hướng (trái→phải hoặc gần→xa) → đoán bối cảnh/cảm xúc → 1 câu chốt"}, {"k": "Read, Then Speak · Speaking Sample", "p": "Không sắp xếp được ý, càng nói càng rối", "h": "Kỹ thuật 4-3-2: nói cùng một đề 3 lần, mỗi lần ngắn hơn (90s → 60s → 45s). Lần sau gọn và mạch lạc hơn lần trước", "t": "Trả lời thẳng → Lý do 1 + ví dụ → Lý do 2 + ví dụ → chốt lại. Dùng cố định một bộ từ nối: First of all… / For example… / On top of that… / So overall…"}, {"k": "Interactive Speaking", "p": "Áp lực, không biết nói gì thêm", "h": "Cuộc hội thoại 6–8 câu hỏi nối tiếp cùng một chủ đề (thay cho Listen, Then Speak từ 7/2025). Mỗi câu đúng 3 nhịp, luyện tới mức phản xạ", "t": "Trả lời – Vì sao – Ví dụ cụ thể (tên, thời gian, nơi chốn). Bí thì dùng câu đệm: \"That's an interesting question. I'd say…\""}, {"k": "Phần nói nói chung", "p": "Không thoải mái khi nói, khó bắt đầu", "h": "Mức tối thiểu: 1 bản ghi/ngày, không ai nghe. Chỉ nghe lại 1 lần để tìm đúng 1 lỗi. Tính số bản ghi trong tuần, không chấm điểm", "t": "Trong thời gian chuẩn bị (20s với Photo / Read, Then Speak, 30s với Speaking Sample) luôn ghi ra 3 từ khóa; nhìn vào đó mà nói"}, {"k": "Listen and Type", "p": "Gặp từ lạ là mất cả câu", "h": "Chép chính tả 3 lượt: (1) nghe và gõ, (2) nghe lại và sửa, (3) xem đáp án, phân loại lỗi: từ mới / nối âm / từ nhỏ (a, the, -s, -ed). Từ mới → Sổ Từ; buổi tối shadow lại câu đó", "t": "Đừng dừng ở chỗ không nghe được: giữ khung câu, gõ phần còn lại, rồi đoán chỗ trống theo ngữ pháp (mạo từ, số nhiều, thì)"}, {"k": "Fill in the Blanks · Read and Complete · Read and Select", "p": "Biết từ mà không nghĩ ra; hoặc không biết từ", "h": "Học collocation theo cả cụm/câu trong Sổ Từ, ôn ở chế độ gõ lại (nhớ chủ động). Mỗi ngày đọc 10' và nhặt 3 cụm", "t": "Trước khi đoán, xác định từ loại cần điền và nhìn từ đứng trước/sau; kiểm tra số ít/nhiều và thì"}, {"k": "Writing (Photo, Interactive, Sample)", "p": "Sai mạo từ, giới từ, thì, collocation", "h": "Viết một lần như thi trước, rồi mới chấm và viết lại bản sửa. 2 buổi sáng/tuần + 1 nửa đề thứ Bảy", "t": "Soát 4 điểm trước khi nộp: thì hiện tại khi tả ảnh · a/an/the · giới từ · chính tả từ thông dụng"}, {"k": "Summarize the Conversation", "p": "Dao động 75–115 tùy độ khó", "h": "2 bộ mỗi buổi sáng viết. Viết 3 câu: ai cần gì → vấn đề → cách giải quyết/bước tiếp theo", "t": "Chỉ ghi ý chính, bỏ lời chào, chi tiết phụ và câu hỏi lặp"}, {"k": "Sổ lỗi", "p": "Ghi nhiều mà không biết ôn sao cho hết", "h": "Không ôn cả sổ. Mỗi ngày chỉ ôn câu đến hạn, tối đa 30 câu (chỉnh được ở tab Sổ lỗi). Che đáp án, tự sửa, rồi mới xem. Nhớ chắc → giãn 2, 4, 8, 16, 32 ngày; quên → mai gặp lại. Câu dài: bấm Nhớ chắc nếu sửa đúng chỗ sai chính, không cần thuộc nguyên văn", "t": "Ưu tiên ghi lỗi ngắn: một từ viết sai, một cụm sai giới từ (apologize to, curious about). Câu nói dài thì cắt ra đúng cụm bị sai"}, {"k": "Học toàn thời gian không cạn sức", "p": "Chất lượng cuối buổi giảm rõ", "h": "Khối 25′ học + 5′ nghỉ, sau 4 khối nghỉ 20′. Tối đa ~4,5 giờ/ngày. Chiều thứ Tư và Chủ nhật nghỉ. Bỏ buổi Chiều khi mệt, không bỏ buổi Sáng", "t": "Việc khó (nói/viết lần đầu) để buổi sáng, việc chép/ôn để chiều tối. Ngủ đủ quan trọng hơn thêm 1 bộ bài"}, {"k": "ELSA Speak", "p": "Practice 7/12: Nói/Viết 120 nhưng Đọc/Nghe 100. Nghe nhầm cặp âm gần nhau (felt/failed, find/fight, side/sign, while/why)", "h": "Không thêm giờ, ELSA thay vào bước sẵn có, tối đa ~25′/ngày: (1) sáng ngày nói khởi động 10′ đúng các âm ELSA báo yếu; (2) chiều sau Listen and Type, tra từng từ nghe sai trong Từ điển ELSA và nói đến khi xanh, vì phân biệt được khi nói thì sẽ nghe ra; (3) bước chữa và kể chuyện buổi tối nói vào Speech Analyzer (gói không có thì dùng hội thoại AI). Từ bị báo đỏ nhiều lần → Sổ lỗi, loại Phát âm (Sai: cách mình đọc · Đúng: phiên âm/âm cần sửa)", "t": "Lượt nói đầu tiên luôn bấm giờ như thi và ghi âm bằng điện thoại, không làm trong ELSA. Điểm ELSA không phải điểm DET: DET chấm cả nội dung, từ vựng, ngữ pháp, độ trôi chảy. Không học lộ trình bài học dài của ELSA thay cho Listen and Type"}, {"k": "Học khi tay phải đang hồi phục", "p": "Mổ cổ tay phải 14/12; tạm thời không gõ phím/dùng chuột tay phải", "h": "Nói, nghe, ELSA không cần tay: giữ nguyên. Listen and Type: nghe → nói to lại cả câu → so đáp án từng từ. Read and Complete/Fill in the Blanks: nói to từ hoàn chỉnh rồi mới xem đáp án. Viết: nói bài viết vào Google Docs (Nhập bằng giọng nói), nhờ chấm, đọc to bản sửa. Sổ lỗi và Sổ Từ bấm bằng tay trái. Khi bác sĩ cho gõ: bắt đầu 10–20′ mỗi lần, tăng dần", "t": "Đau, tê hoặc sưng thì dừng; lịch học luôn xếp sau lời dặn của bác sĩ. Ngủ đủ giúp hồi phục và giúp nhớ bài. Bỏ một buổi không làm hỏng lộ trình, cố quá mới làm hỏng"}, {"k": "Thi thử", "p": "Sợ thi thử", "h": "Coi là dữ liệu, không phải bản án. Chỉ ghi điểm + 3 dạng mất điểm nhiều nhất", "t": "So với chính mình lần trước, không so với 120"}];
+const METHODS = [{"k": "Nói đề mới, chỉ một lần", "p": "Bản luyện tốt nhưng gặp đề mới thì tụt (lần đầu 95–100)", "h": "Mỗi sáng: đề chưa gặp, bấm giờ, nói đúng một lần và ghi âm. Sau đó mới chấm, viết gap version cho 2 câu yếu nhất và nói lại. Đếm điểm lần đầu, không đếm bản đã luyện", "t": "Câu ngắn, mỗi câu một ý. Dùng lại câu chuyện trong ngân hàng 12 chuyện. Khi mệt: giữ từ đơn giản thay vì cố từ khó"}, {"k": "Speak About the Photo", "p": "Nói được vài câu rồi rối", "h": "Lúc chuẩn bị chỉ ghi 3 ô từ khóa. Ghi âm → nghe lại → nói lại cùng đề", "t": "Tổng quan 1 câu → 3 chi tiết theo một hướng (trái→phải hoặc gần→xa) → đoán bối cảnh/cảm xúc → 1 câu chốt"}, {"k": "Read, Then Speak · Speaking Sample", "p": "Không sắp xếp được ý, càng nói càng rối", "h": "Kỹ thuật 4-3-2: nói cùng một đề 3 lần, mỗi lần ngắn hơn (90s → 60s → 45s). Lần sau gọn và mạch lạc hơn lần trước", "t": "Trả lời thẳng → Lý do 1 + ví dụ → Lý do 2 + ví dụ → chốt lại. Dùng cố định một bộ từ nối: First of all… / For example… / On top of that… / So overall…"}, {"k": "Interactive Speaking", "p": "Áp lực, không biết nói gì thêm", "h": "Cuộc hội thoại 6–8 câu hỏi nối tiếp cùng một chủ đề (thay cho Listen, Then Speak từ 7/2025). Mỗi câu đúng 3 nhịp, luyện tới mức phản xạ", "t": "Trả lời – Vì sao – Ví dụ cụ thể (tên, thời gian, nơi chốn). Bí thì dùng câu đệm: \"That's an interesting question. I'd say…\""}, {"k": "Phần nói nói chung", "p": "Không thoải mái khi nói, khó bắt đầu", "h": "Mức tối thiểu: 1 bản ghi/ngày, không ai nghe. Chỉ nghe lại 1 lần để tìm đúng 1 lỗi. Tính số bản ghi trong tuần, không chấm điểm", "t": "Trong thời gian chuẩn bị (20s với Photo / Read, Then Speak, 30s với Speaking Sample) luôn ghi ra 3 từ khóa; nhìn vào đó mà nói"}, {"k": "Listen and Type", "p": "Gặp từ lạ là mất cả câu", "h": "Chép chính tả 3 lượt: (1) nghe và gõ, (2) nghe lại và sửa, (3) xem đáp án, phân loại lỗi: từ mới / nối âm / từ nhỏ (a, the, -s, -ed). Từ mới → Sổ Từ; buổi tối shadow lại câu đó", "t": "Đừng dừng ở chỗ không nghe được: giữ khung câu, gõ phần còn lại, rồi đoán chỗ trống theo ngữ pháp (mạo từ, số nhiều, thì)"}, {"k": "Fill in the Blanks · Read and Complete · Read and Select", "p": "Biết từ mà không nghĩ ra; hoặc không biết từ", "h": "Học collocation theo cả cụm/câu trong Sổ Từ, ôn ở chế độ gõ lại (nhớ chủ động). Mỗi ngày đọc 10' và nhặt 3 cụm", "t": "Trước khi đoán, xác định từ loại cần điền và nhìn từ đứng trước/sau; kiểm tra số ít/nhiều và thì"}, {"k": "Writing (Photo, Interactive, Sample)", "p": "Sai mạo từ, giới từ, thì, collocation", "h": "Viết một lần như thi trước, rồi mới chấm và viết lại bản sửa. 2 buổi sáng/tuần + 1 nửa đề thứ Bảy", "t": "Soát 4 điểm trước khi nộp: thì hiện tại khi tả ảnh · a/an/the · giới từ · chính tả từ thông dụng"}, {"k": "Summarize the Conversation", "p": "Dao động 75–115 tùy độ khó", "h": "2 bộ mỗi buổi sáng viết. Viết 3 câu: ai cần gì → vấn đề → cách giải quyết/bước tiếp theo", "t": "Chỉ ghi ý chính, bỏ lời chào, chi tiết phụ và câu hỏi lặp"}, {"k": "Sổ lỗi", "p": "Ghi nhiều mà không biết ôn sao cho hết", "h": "Không ôn cả sổ. Mỗi ngày chỉ ôn câu đến hạn, tối đa 30 câu (chỉnh được ở tab Sổ lỗi). Che đáp án, tự sửa, rồi mới xem. Nhớ chắc → giãn 2, 4, 8, 16, 32 ngày; quên → mai gặp lại. Câu dài: bấm Nhớ chắc nếu sửa đúng chỗ sai chính, không cần thuộc nguyên văn", "t": "Chỉ ghi lỗi sai thật, không ghi câu \"nói hay hơn\". Cắt ngắn đến đúng cụm bị sai (apologize to, curious about). Lỗi trùng mẫu đã có trong \"Mẫu lỗi của bạn\" thì không ghi thêm. Tối đa 3 lỗi/buổi. Câu đã thuộc chắc hoặc không còn gặp → bấm Lưu trữ. Giữ phần đang ôn dưới ~130 câu"}, {"k": "Học toàn thời gian không cạn sức", "p": "Chất lượng cuối buổi giảm rõ", "h": "Khối 25′ học + 5′ nghỉ, sau 4 khối nghỉ 20′. Tối đa ~4,5 giờ/ngày. Chiều thứ Tư và Chủ nhật nghỉ. Bỏ buổi Chiều khi mệt, không bỏ buổi Sáng", "t": "Việc khó (nói/viết lần đầu) để buổi sáng, việc chép/ôn để chiều tối. Ngủ đủ quan trọng hơn thêm 1 bộ bài"}, {"k": "ELSA Speak", "p": "Practice 7/12: Nói/Viết 120 nhưng Đọc/Nghe 100. Nghe nhầm cặp âm gần nhau (felt/failed, find/fight, side/sign, while/why)", "h": "Không thêm giờ, ELSA thay vào bước sẵn có, tối đa ~25′/ngày: (1) sáng ngày nói khởi động 10′ đúng các âm ELSA báo yếu; (2) chiều sau Listen and Type, tra từng từ nghe sai trong Từ điển ELSA và nói đến khi xanh, vì phân biệt được khi nói thì sẽ nghe ra; (3) bước chữa và kể chuyện buổi tối nói vào Speech Analyzer (gói không có thì dùng hội thoại AI). Từ bị báo đỏ nhiều lần → Sổ lỗi, loại Phát âm (Sai: cách mình đọc · Đúng: phiên âm/âm cần sửa)", "t": "Lượt nói đầu tiên luôn bấm giờ như thi và ghi âm bằng điện thoại, không làm trong ELSA. Điểm ELSA không phải điểm DET: DET chấm cả nội dung, từ vựng, ngữ pháp, độ trôi chảy. Không học lộ trình bài học dài của ELSA thay cho Listen and Type"}, {"k": "Sổ cấu trúc", "p": "Biết cấu trúc khi đọc nhưng lúc nói/viết không bật ra", "h": "Mỗi tối 5′, tối đa 10 cấu trúc/ngày. Không học thuộc câu ví dụ: mỗi lần ôn là một thử thách khác (đặt câu theo chủ đề DET ngẫu nhiên → nhớ cấu trúc chỉ từ nghĩa → ghép 2 cấu trúc trong 1 câu → nói 30 giây dùng cấu trúc 2 lần). Câu tự đặt được lưu lại (3 câu gần nhất)", "t": "Chỉ thêm cấu trúc thật sự định dùng khi thi, tối đa 2–3 cái/tuần. Ghi khung có chỗ trống (It is + adj + for sb + to V), không chép nguyên câu. Câu ví dụ nên nói về chính bạn: dễ nhớ và dùng lại được trong Speaking"}, {"k": "Ôn Sổ lỗi không học vẹt", "p": "Thuộc câu sửa nhưng gặp ngữ cảnh khác vẫn sai", "h": "Câu mới (hộp 0–1): sửa lỗi như cũ. Từ hộp 2 trở lên, kiểu ôn đổi luân phiên: Giải thích vì sao sai trước khi sửa → Đặt câu mới dùng đúng cụm theo chủ đề ngẫu nhiên → Sửa lỗi. Lỗi nghe/phát âm: nói to từng cặp. Thứ tự câu trong phiên được xáo trộn giữa các loại lỗi", "t": "Bấm Nhớ chắc khi tự giải thích được quy tắc và đặt được câu mới đúng, không phải khi nhớ nguyên văn câu cũ. Đọc \"Mẫu lỗi của bạn\" 2 phút trước buổi nói/viết"}, {"k": "Học khi tay phải đang hồi phục", "p": "Mổ cổ tay phải 14/12; tạm thời không gõ phím/dùng chuột tay phải", "h": "Nói, nghe, ELSA không cần tay: giữ nguyên. Listen and Type: nghe → nói to lại cả câu → so đáp án từng từ. Read and Complete/Fill in the Blanks: nói to từ hoàn chỉnh rồi mới xem đáp án. Viết: nói bài viết vào Google Docs (Nhập bằng giọng nói), nhờ chấm, đọc to bản sửa. Sổ lỗi và Sổ Từ bấm bằng tay trái. Khi bác sĩ cho gõ: bắt đầu 10–20′ mỗi lần, tăng dần", "t": "Đau, tê hoặc sưng thì dừng; lịch học luôn xếp sau lời dặn của bác sĩ. Ngủ đủ giúp hồi phục và giúp nhớ bài. Bỏ một buổi không làm hỏng lộ trình, cố quá mới làm hỏng"}, {"k": "Thi thử", "p": "Sợ thi thử", "h": "Coi là dữ liệu, không phải bản án. Chỉ ghi điểm + 3 dạng mất điểm nhiều nhất", "t": "So với chính mình lần trước, không so với 120"}];
 const ERRTYPES = ["Collocation","Dạng từ","Thì","Mạo từ","Giới từ","Cấu trúc câu","Từ mới","Nghe không ra","Chính tả","Sắp xếp ý (nói)","Phát âm"];
 /* 13 dạng bài DET hiện hành (từ 1/7/2025: bỏ Listen, Then Speak và Read Aloud; Read, Then Write đã bỏ từ 4/2024). */
 const QTYPES = ["Read and Select","Fill in the Blanks","Read and Complete","Listen and Type","Interactive Reading","Interactive Listening","Write About the Photo","Interactive Writing","Writing Sample","Speak About the Photo","Read, Then Speak","Speaking Sample","Interactive Speaking"];
@@ -390,7 +397,7 @@ const tid = r=>r.d+"|"+r.slot;
    }
    ===================================================================== */
 const LS_KEY="det120v2", LS_OLD="det120", LS_BAK="det120.bak-v1", LS_PREFS="det120.prefs";
-function emptyState(){return {v:2,settings:{examDate:"2027-01-20",daily:0},plan:{done:{},notes:{}},mocks:{},errors:[],log:{}}}
+function emptyState(){return {v:2,settings:{examDate:"2027-01-20",daily:0},plan:{done:{},notes:{}},mocks:{},errors:[],log:{},fixes:[],structs:[],slog:{}}}
 let state=emptyState();
 
 /* Đọc mọi dạng lỗi đã từng lưu: bản cũ {q,type,w,r}, bản thử {category,text,review}, bản mới. */
@@ -410,8 +417,16 @@ function normErr(e){
     due:e.due||e.review?.nextAt||e.d||t,
     last:e.last||e.review?.lastAt||"",
     reps:Number(e.reps)||(e.review?.lastAt?1:0),
-    lapses:Number(e.lapses)||0
+    lapses:Number(e.lapses)||0,
+    arch:String(e.arch||""),
+    mine:Array.isArray(e.mine)?e.mine.slice(-3):[]
   };
+}
+function normStruct(e){
+  e=e||{};const t=todayISO();
+  return {id:String(e.id||uid()),created:e.created||t,s:String(e.s||""),m:String(e.m||""),ex:String(e.ex||""),use:String(e.use||"Cả hai"),
+    box:Math.max(0,Math.min(MAXBOX,Number(e.box)||0)),due:e.due||t,last:e.last||"",reps:Number(e.reps)||0,lapses:Number(e.lapses)||0,
+    arch:String(e.arch||""),mine:Array.isArray(e.mine)?e.mine.slice(-3):[]};
 }
 function migrate(raw){
   const s=emptyState();
@@ -427,6 +442,9 @@ function migrate(raw){
     s.mocks=raw.mocks||{};
   }
   s.errors=Array.isArray(raw.errors)?raw.errors.map(normErr):[];
+  s.fixes=Array.isArray(raw.fixes)?raw.fixes.slice():[];
+  s.structs=Array.isArray(raw.structs)?raw.structs.map(normStruct):[];
+  s.slog=raw.slog||{};
   return s;
 }
 function mergeState(cur,inc){
@@ -437,9 +455,62 @@ function mergeState(cur,inc){
   const byId=new Map(cur.errors.map(e=>[e.id,e]));
   for(const e of inc.errors){const c=byId.get(e.id);if(!c){cur.errors.push(e);added++}else if((e.last||"")>(c.last||"")||e.reps>c.reps)Object.assign(c,e)}
   for(const d in inc.log){const a=cur.log[d],b=inc.log[d];if(!a||b.n>a.n)cur.log[d]=b}
+  const sById=new Map(cur.structs.map(e=>[e.id,e]));
+  for(const e of inc.structs||[]){const c=sById.get(e.id);if(!c)cur.structs.push(e);else if((e.last||"")>(c.last||"")||e.reps>c.reps)Object.assign(c,e)}
+  for(const d in inc.slog||{}){const a=cur.slog[d],b=inc.slog[d];if(!a||b.n>a.n)cur.slog[d]=b}
+  for(const f of inc.fixes||[])if(!cur.fixes.includes(f))cur.fixes.push(f);
+  applyFixes(cur);
   return added;
 }
 
+
+/* Dọn Sổ lỗi theo đợt: mỗi đợt chỉ chạy một lần (ghi id vào state.fixes).
+   arch = lưu trữ (không ôn nữa, vẫn xem/khôi phục được); set = sửa nội dung; reset = ôn lại từ đầu vì đáp án cũ sai. */
+const FIXES=[{id:"so-cau-truc-2026-12-30",d:"2026-12-30",seed:[["It is + adj + for sb + to V", "Nói việc gì khó/dễ/quan trọng với ai (thay cho \"we are hard to…\")", "It is hard for young people to save money in big cities.", "Cả hai"], ["find it + adj + to V", "Nói cảm nhận của mình về một việc", "Many students find it difficult to focus at home.", "Cả hai"], ["not only … but also …", "Thêm ý thứ hai, mạnh hơn ý đầu", "Cycling is not only cheap but also good for your health.", "Cả hai"], ["spend time/money + V-ing", "Dành thời gian/tiền làm gì (không dùng \"to V\")", "I spend most of my evenings practicing English.", "Cả hai"], ["If + S + V2 (were), S + would + V", "Giả định không có thật ở hiện tại; trả lời \"What would you do if…?\"", "If I had more free time, I would learn to play the guitar.", "Nói"], ["I'm not sure whether / what / how + S + V", "Câu hỏi gián tiếp: không đảo ngữ", "I'm not sure whether I should study abroad next year.", "Cả hai"], ["make / help / let + sb + V", "Ai/cái gì khiến ai làm gì (động từ nguyên mẫu, không \"to\")", "Living near the sea makes me feel calm.", "Cả hai"], ["There is/are + N + V-ing + nơi chốn", "Mở đầu và tả chi tiết ảnh", "There are two children playing on the beach in the foreground.", "Nói"], ["prevent / stop sb/sth + from + V-ing", "Ngăn không cho điều gì xảy ra", "Regular check-ups can prevent small problems from becoming serious.", "Viết"], ["The main reason (why) … is that + S + V", "Nêu lý do rõ ràng ngay câu đầu (Speaking/Writing Sample)", "The main reason I enjoy cooking is that it helps me relax after work.", "Cả hai"]],ops:[]},{id:"don-so-loi-2026-12-30",d:"2026-12-30",ops:[{"id": "mxgcpkxs32y7", "arch": 1}, {"id": "mxgedgmjlv3g", "arch": 1}, {"id": "mxgqr7d2guum", "arch": 1}, {"id": "mxhszrqzte0u", "arch": 1}, {"id": "mxhtqm5ckbuk", "arch": 1}, {"id": "mxyxdk3d0sid", "arch": 1}, {"id": "my4ms21uiwsv", "arch": 1}, {"id": "my4uu1gilrl2", "arch": 1}, {"id": "mwp2idpqv93v", "arch": 1}, {"id": "mwphfn60j9tq", "arch": 1}, {"id": "mwtu0mjvi3yf", "arch": 1}, {"id": "mwwqnw8luve5", "arch": 1}, {"id": "mwz2l3dr7a8u", "arch": 1}, {"id": "mwz2rcfthan5", "arch": 1}, {"id": "mx0wbaxa8y88", "arch": 1}, {"id": "mx0wctdpjv2w", "arch": 1}, {"id": "mxdk1v9eop68", "arch": 1}, {"id": "mxdkggkz0a9y", "arch": 1}, {"id": "mxdkr82q9idt", "arch": 1}, {"id": "mxdkv59zohj4", "arch": 1}, {"id": "mxdkwwnmt9d4", "arch": 1}, {"id": "mxey5ri2mm69", "arch": 1}, {"id": "mxgo1w4tpki4", "arch": 1}, {"id": "mxgo2ym5ui44", "arch": 1}, {"id": "mxgo3e6vqbw4", "arch": 1}, {"id": "mxgo470q4pyw", "arch": 1}, {"id": "mxgo4zepchiv", "arch": 1}, {"id": "mxgo5j4omwpe", "arch": 1}, {"id": "mxgo67rkm680", "arch": 1}, {"id": "mxgqh5mw7qo7", "arch": 1}, {"id": "mxgqllbjngo8", "arch": 1}, {"id": "mxgqojoc1d76", "arch": 1}, {"id": "mxhsw7jkomvn", "arch": 1}, {"id": "mxj4vgen9wvo", "arch": 1}, {"id": "mxj4ydw460xi", "arch": 1}, {"id": "mxngx4lh2as2", "arch": 1}, {"id": "mxngxlec8626", "arch": 1}, {"id": "mxyx4o7c6v9i", "arch": 1}, {"id": "mxyxalfp0sft", "arch": 1}, {"id": "mxyxalfpcx1u", "arch": 1}, {"id": "mxyxdk3d0xwg", "arch": 1}, {"id": "mxyxdk3dkyv4", "arch": 1}, {"id": "mxyxdk3dptrr", "arch": 1}, {"id": "mxyxiqdvv8iy", "arch": 1}, {"id": "mxyxiqdv7zov", "arch": 1}, {"id": "my4mlog8dbk2", "arch": 1}, {"id": "my4mn71e0s58", "arch": 1}, {"id": "my4ms21tfhyu", "arch": 1}, {"id": "my4mu0lbxwo5", "arch": 1}, {"id": "my4my30h9jeq", "arch": 1}, {"id": "my4my30h879m", "arch": 1}, {"id": "my4my30hxmy5", "arch": 1}, {"id": "my4mzfyo4yu5", "arch": 1}, {"id": "my4n18ii4klr", "arch": 1}, {"id": "my4urkhxenes", "arch": 1}, {"id": "my4uu1giyke8", "arch": 1}, {"id": "my4uu1ginrts", "arch": 1}, {"id": "mwp2hb04ptkz", "set": {"wrong": "the food not really expensive like another animal", "right": "the food isn't very expensive compared to other animals"}}, {"id": "mwttyd8c969s", "set": {"wrong": "when you have stress for / no power to do everything", "right": "when you feel stressed / no energy to do anything", "type": "Dạng từ"}}, {"id": "mwtu5ept68t0", "set": {"wrong": "I make it as a motivation / it can be disappear", "right": "I rely on motivation / it can disappear", "type": "Cấu trúc câu"}}, {"id": "mwtu712wdlm6", "set": {"wrong": "around the fountain is a lot of people who dresses in casual attire", "right": "around the fountain are many people dressed in casual attire", "type": "Cấu trúc câu"}}, {"id": "mwtu9mgyhkd0", "set": {"wrong": "old batteries when we put in normal bin, it can pollute", "right": "when we throw old batteries into a regular bin, they can pollute", "note": "đưa \"when\" lên đầu, chủ ngữ \"they\" thay cho \"it\""}}, {"id": "mwviv32uofhc", "set": {"type": "Phát âm"}}, {"id": "mwwql81ku2ml", "set": {"right": "connect with each other", "note": "each other không có -s"}}, {"id": "mwzjgqybk2tf", "set": {"type": "Dạng từ", "note": "sau giới từ (of, about, before, after…) là V-ing"}}, {"id": "mwzjhl2jkj73", "set": {"type": "Dạng từ", "note": "spend time + V-ing"}}, {"id": "mwzji55ylb9m", "set": {"type": "Dạng từ", "note": "be used to + V-ing"}}, {"id": "mwzjjkxklziu", "set": {"type": "Giới từ"}}, {"id": "mwzjkcp9cpfn", "set": {"type": "Giới từ"}}, {"id": "mwzjkns4cxs9", "set": {"type": "Giới từ"}}, {"id": "mwzjliz2r9r6", "set": {"type": "Giới từ", "note": "access là ngoại động từ: không thêm to"}}, {"id": "mwzjm3f6b2nm", "set": {"type": "Giới từ"}}, {"id": "mwzjmfhnsgnp", "set": {"wrong": "I was really appreciated about that", "right": "I really appreciated that", "type": "Cấu trúc câu", "note": "appreciate + sth, không dùng bị động, không thêm about"}}, {"id": "mwzjmwnp5u90", "set": {"type": "Cấu trúc câu", "note": "find it hard to V"}}, {"id": "mx0we044gus5", "set": {"wrong": "I become panicking or really nervous", "right": "I get really nervous or panic", "type": "Dạng từ"}}, {"id": "mx0wg8ezrk1o", "set": {"wrong": "my manager have gave me a lot of advice how to handle", "right": "my manager gave me a lot of advice on how to handle", "type": "Thì"}}, {"id": "mxdjzbl17q58", "set": {"wrong": "after graduated a program", "right": "after graduating from a program", "note": "after + V-ing; graduate from"}}, {"id": "mxdk0zatpcyb", "set": {"wrong": "send emails for them / have a great connections", "right": "send emails to them / build connections"}}, {"id": "mxdk4e0ssltk", "set": {"wrong": "went throught the material to me", "right": "went through the material with me", "type": "Giới từ"}}, {"id": "mxdk8dp2p8r6", "set": {"wrong": "a picture not only a decoration item, it is really important", "right": "a picture is not only a decoration item but also really important", "type": "Cấu trúc câu", "note": "not only … but also; đừng quên động từ is"}, "reset": 1}, {"id": "mxdkaut1dq2f", "set": {"type": "Cấu trúc câu", "note": "because + câu; because of + danh từ. its (của nó) ≠ it's (it is)"}}, {"id": "mxdkd3reea0q", "set": {"right": "I still have many people who take care of me", "type": "Cấu trúc câu", "note": "danh từ + who + động từ"}}, {"id": "mxdkeciobjn8", "set": {"type": "Cấu trúc câu", "note": "help + sb + V"}}, {"id": "mxdkf4omekm3", "set": {"type": "Giới từ", "note": "think about sth"}}, {"id": "mxdks6c4wciv", "set": {"type": "Collocation"}}, {"id": "mxdkyxh9sd67", "set": {"wrong": "a place which we have not came before", "right": "a place where we had never been before", "note": "nơi chốn → where; quá khứ hoàn thành had been"}, "reset": 1}, {"id": "mxdl69nnokyn", "set": {"wrong": "they taught everything for us", "right": "they taught us everything", "type": "Giới từ", "note": "teach sb sth"}}, {"id": "mxg8oht5bjii", "set": {"wrong": "at the city / at the park", "right": "in the city / in the park"}}, {"id": "mxgco1t6yhga", "set": {"wrong": "… mental health, one helps people …", "right": "… mental health. One helps people …", "note": "Câu đã đủ S V O thì chấm câu, không nối tiếp bằng dấu phẩy"}, "reset": 1}, {"id": "mxgqsc01x6eu", "set": {"wrong": "Nghe nhầm âm cuối: side → sign · car → card · fact → fox · past → pass · find → fight · help → have · shape → safe", "right": "Chú ý âm cuối /d/, /kt/, /st/, /nd/, /p/, /ʃ/. Nói từng cặp trong ELSA đến khi xanh", "type": "Nghe không ra", "qtype": "Listen and Type", "note": ""}}, {"id": "mxjmh1zjnezh", "set": {"note": "make + sb/sth + V nguyên mẫu; chủ ngữ số ít → makes"}}, {"id": "mxjmhthjk0bm", "set": {"type": "Cấu trúc câu", "note": "help + sb + V"}}, {"id": "mxngwhuspugr", "set": {"wrong": "spent time to explain for me / spent time to go around", "right": "spent time explaining to me / spent time walking around", "note": "spend time + V-ing"}}, {"id": "mxxj01edfn0e", "set": {"wrong": "Nghe nhầm nguyên âm: failed → felt · heart → hurt · wall → world · tall → toll · dense → dance · while → why · scared → scale · company → comedy", "right": "Chú ý nguyên âm dài/ngắn và âm /l/ cuối. Nói từng cặp trong ELSA đến khi xanh", "type": "Nghe không ra", "qtype": "Listen and Type", "note": ""}}, {"id": "mxywyb1qthr2", "set": {"wrong": "acknowleged / impossibale / these is / life IT", "right": "acknowledged / impossible / there is / like IT"}}, {"id": "mxyx4o7ca6kk", "set": {"type": "Dạng từ"}}, {"id": "mxyx4o7cm4os", "set": {"wrong": "many efforts / are required many efforts", "right": "a lot of effort / require a lot of effort", "type": "Dạng từ", "note": "effort (nỗ lực chung) không đếm được"}, "reset": 1}, {"id": "my1uk578c5v8", "set": {"type": "Dạng từ", "note": "every + danh từ số ít; two + số nhiều; this + số ít"}}, {"id": "my4ml7tvdv2l", "set": {"wrong": "these connection are / these habit are", "right": "these connections are / these habits are", "type": "Dạng từ", "note": "these + danh từ số nhiều"}}, {"id": "my4mu0lbt0bn", "set": {"type": "Dạng từ"}}, {"id": "my4mu0lbtiu5", "set": {"type": "Dạng từ"}}, {"id": "my4my30h15mh", "set": {"wrong": "early taking physical exams / early detecting on their health", "right": "taking physical exams early / detecting health issues early", "note": "trạng từ early đặt cuối cụm"}}, {"id": "my7spp2brddl", "set": {"type": "Mạo từ"}}, {"id": "my7sqyngnft3", "set": {"note": "lie to sb · listen to sth · be obsessed with"}}]}];
+let fixNote="";
+function applyFixes(s){
+  let n=0;
+  for(const f of FIXES){
+    if(s.fixes.includes(f.id))continue;
+    if(s===state&&!lsGet("det120.bak-"+f.id))lsSet("det120.bak-"+f.id,JSON.stringify(s));
+    if(f.seed&&!s.structs.length)f.seed.forEach(([st,m,ex,use],i)=>s.structs.push(normStruct({id:"seed"+i,s:st,m,ex,use,due:todayISO()})));
+    const byId=new Map(s.errors.map(e=>[e.id,e]));let a=0,c=0;
+    for(const o of f.ops){const e=byId.get(o.id);if(!e)continue;
+      if(o.arch&&!e.arch){e.arch=f.d;a++}
+      if(o.set){Object.assign(e,o.set);c++}
+      if(o.reset){e.box=0;e.due=todayISO()}}
+    s.fixes.push(f.id);n++;
+    if(a||c)fixNote=`Đã dọn Sổ lỗi: lưu trữ ${a} mục trùng/không cần ôn, sửa ${c} mục. Xem lại ở bộ lọc "Lưu trữ".`;
+  }
+  return n;
+}
+const live=()=>state.errors.filter(e=>!e.arch);
+const liveS=()=>state.structs.filter(e=>!e.arch);
+const SDAILY=10;               // số cấu trúc tối đa mỗi ngày
+const PROMPTS=["Describe a place where you like to relax.", "Talk about a skill you would like to learn.", "How has technology changed the way people communicate?", "Describe a person who has helped you a lot.", "Is it better to live in a city or in the countryside?", "Talk about a difficult decision you made.", "What can people do to stay healthy?", "Describe a memorable trip you took.", "Should students study abroad? Why or why not?", "Talk about a habit you want to change.", "How does social media affect young people?", "Describe your ideal weekend.", "What makes a good teacher?", "Should cities ban cars from the city center?", "Talk about a time you felt proud of yourself.", "How can we protect the environment in daily life?"];
+/* chọn ổn định theo (thẻ, ngày, số lần ôn) để không đổi khi vẽ lại màn hình */
+function pick(arr,seed){let h=0;for(const ch of seed)h=(h*31+ch.charCodeAt(0))>>>0;return arr[h%arr.length]}
+/* Kiểu thử thách: đổi theo số lần ôn để không học thuộc một câu cố định */
+function cardMode(e,src){
+  if(src==="structs"){if(!e.reps)return "make";const m=["cue","make","combine","speak"][e.reps%4];return m==="combine"&&liveS().length<2?"make":m}
+  if(e.type==="Nghe không ra"||e.type==="Phát âm")return "say";
+  if(e.type==="Chính tả"||!e.wrong||!e.right||e.box<2)return "fix";
+  return ["why","make","fix"][e.reps%3];
+}
+/* tìm "Mẫu lỗi" gần nhất theo từ trùng */
+function patternFor(e){
+  const tw=x=>normTxt(x).split(" ").filter(Boolean),A=tw(e.wrong),B=tw(e.right),SA=new Set(A),SB=new Set(B);
+  const D=new Set([...A.filter(w=>!SB.has(w)),...B.filter(w=>!SA.has(w))]);
+  const r=normTxt(e.right);let best=null,sc=0;
+  for(const [k,v] of PATTERNS){const nv=normTxt(v),P=new Set(nv.split(" "));let n=0;for(const w of D)if(P.has(w))n++;
+    for(const ph of v.split(/ · | \/ |: |, /)){const q=normTxt(ph.replace(/\(.*?\)/g,""));if(q.length>6&&q.includes(" ")&&r.includes(q))n+=3}
+    if(n>sc){sc=n;best=[k,v]}}
+  return sc>=3?best:null;
+}
+const sDue=()=>{const t=todayISO();return liveS().filter(e=>e.due<=t)};
+const slogToday=()=>state.slog[todayISO()]||{n:0,ok:0};
+const sGoal=()=>Math.min(sDue().length,Math.max(0,SDAILY-slogToday().n));
+const PATTERNS=[["Sau giới từ và một số cụm → V-ing", "spend time preparing · instead of doing · be used to processing · after graduating · rather than trying · prevent sth from going"], ["Thiếu \"be\" trước tính từ / bị động", "English is quite hard · they are easily influenced · have to be careful · cannot be seen as adults · I don't agree (không \"I'm not agree\")"], ["Cảm xúc: người cảm thấy → -ed", "I feel bored / relaxed / excited / confused / stressed (boring, relaxing = gây ra cảm giác)"], ["Chia động từ", "Hiện tại số ít + s: it makes, the sky looks · Kể chuyện đã qua → quá khứ: I celebrated, she wanted, I had to · make/help + sb + V nguyên mẫu: makes the scene look fresh, help me unwind"], ["Số ít / số nhiều", "every + số ít (every task) · these + số nhiều (these habits) · two people · thousands of · each other · effort, scenery, advice không đếm được"], ["Mạo từ", "a/an trước danh từ đếm được số ít: an easy choice, a coastal village · the US, the Vietnamese calendar · bệnh nói chung không có the: cancer · a lot of (không \"a lots of\")"], ["Động từ + giới từ cố định", "interested in · take care of · curious about · apologize to · listen to · lie to · focus on · believe in · invest in · reach out to · spend time with · account for · think about"], ["Không thêm giới từ", "access resources · discuss sth · understand people · cross the road · appreciate sth · feed chickens · teach sb sth"], ["Giới từ chỉ nơi, thời gian", "in the city / in the park · at the base of · at the same time · at dusk · on my own · in my view · made of"], ["Câu hỏi gián tiếp: không đảo", "how important animals are · what \"enough\" means · whether I should apply · how poor our health is"], ["Mô tả ảnh", "there are many people playing (không thêm are) · behind her, there is a little house · both sides are covered with trees · against a clear blue sky"], ["Câu dài", "it is hard for us to V / find it hard to V · because + câu, because of + danh từ · If I were…, I would… · câu đủ S V O thì chấm, không nối bằng dấu phẩy"], ["Nghe nhầm âm", "Âm cuối: side/sign, car/card, past/pass, help/have · Nguyên âm: failed/felt, heart/hurt, wall/world → nói từng cặp trong ELSA"]];
 /* --- lưu trên máy --- */
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
@@ -481,8 +552,9 @@ async function flush(){
 }
 async function init(){
   const local=localLoad(); if(local)state=local;
+  if(applyFixes(state))localSave();
   render();
-  if(migratedNote)setTimeout(()=>toast(migratedNote),300);
+  if(migratedNote||fixNote)setTimeout(()=>toast(migratedNote||fixNote),300);
   if(!window.claude||!window.claude.use){setSync("local","Lưu trên trình duyệt này");return}
   let timer=setTimeout(()=>setSync("local","Chưa kết nối được – đang lưu trên máy này"),10000);
   try{
@@ -496,8 +568,8 @@ async function init(){
       if(snap.exists){
         if(Date.now()-lastLocalEdit<3000||dirty||saving)return;
         const raw=JSON.parse(JSON.stringify(snap.data()));
-        state=migrate(raw);localSave();render();
-        if(raw.v!==2){dirty=true;flush()}
+        state=migrate(raw);const fx=applyFixes(state);localSave();render();
+        if(raw.v!==2||fx){dirty=true;flush()}
         setSync("ok","Đã đồng bộ");
       }else if(!snap.metadata.fromCache){dirty=true;flush();setSync("ok","Đã đồng bộ")}
     },err=>{clearTimeout(timer);setSync("local","Mất kết nối – đang lưu trên máy này");docRef=null});
@@ -530,10 +602,10 @@ function latestMock(){
 /* --- Sổ lỗi --- */
 const STATUS={new:"Mới",learning:"Đang nhớ",done:"Đã thuộc"};
 const errStatus=e=>e.box>=MAXBOX?"done":(e.reps?"learning":"new");
-function dueErrors(){const t=todayISO();return state.errors.filter(e=>e.due<=t).sort((a,b)=>a.due.localeCompare(b.due)||a.box-b.box||a.created.localeCompare(b.created))}
+function dueErrors(){const t=todayISO();return live().filter(e=>e.due<=t).sort((a,b)=>a.due.localeCompare(b.due)||a.box-b.box||a.created.localeCompare(b.created))}
 const logToday=()=>state.log[todayISO()]||{n:0,ok:0};
 function plan4Today(){const due=dueErrors().length;const left=Math.max(0,dailyCap()-logToday().n);return {due,left,goal:Math.min(due,left)}}
-function nextDueDate(){const t=todayISO();let m=null;for(const e of state.errors)if(e.due>t&&(!m||e.due<m))m=e.due;return m}
+function nextDueDate(){const t=todayISO();let m=null;for(const e of live())if(e.due>t&&(!m||e.due<m))m=e.due;return m}
 function schedule(e,g){
   if(g==="again")return {box:0,days:1};
   if(g==="hard")return {box:e.box,days:Math.max(1,Math.floor(INTV[e.box]/2))};
@@ -577,7 +649,7 @@ let editId=null, editDraft=null, pendingDel=null, pendingDelTimer=null;
 let session=null;
 
 function reviewCTA(compact){
-  if(!state.errors.length)return compact?"":`<div class="card"><b>Sổ lỗi đang trống.</b> <span class="muted">Sau mỗi buổi luyện, ghi 1–3 câu sai ở tab Sổ lỗi. Từ hôm sau, chúng sẽ xuất hiện ở đây để ôn.</span></div>`;
+  if(!live().length)return compact?"":`<div class="card"><b>Sổ lỗi đang trống.</b> <span class="muted">Sau mỗi buổi luyện, ghi 1–3 câu sai ở tab Sổ lỗi. Từ hôm sau, chúng sẽ xuất hiện ở đây để ôn.</span></div>`;
   const p=plan4Today(),lt=logToday(),nd=nextDueDate();
   let big,sub,acts="";
   if(p.goal>0){big=`${p.goal} câu`;sub=`cần ôn hôm nay · khoảng ${Math.max(2,Math.round(p.goal*.5))} phút${p.due>p.goal?` · còn ${p.due-p.goal} câu dời sang mai`:""}`;acts=`<a class="btn pri" href="#review" data-start="due">Ôn ngay</a>`}
@@ -608,7 +680,7 @@ function vToday(){
    <div class="card kpi"><div class="lab">Tuần ${esc(w.id)}</div><div class="val mono">${Math.round(pctOf(wr)*100)}%</div><div class="sub">${minsOf(wr,true)} / ${minsOf(wr)} phút</div></div>
    <div class="card kpi"><div class="lab">Chuỗi ngày</div><div class="val mono">${streak()}</div><div class="sub">${lm?"Thi thử gần nhất: <b class='mono'>"+lm.o+"</b>":"Mục tiêu: 120"}</div></div>
   </div>
-  <div style="margin-top:12px">${reviewCTA(true)}</div>
+  <div style="margin-top:12px">${reviewCTA(true)}</div>${sGoal()>0?`<div class="card rv-hero" style="margin-top:12px"><div><div class="kpi"><div class="lab">Sổ cấu trúc hôm nay</div></div><div class="big mono">${sGoal()} cấu trúc</div><div class="sub">~5 phút · đặt câu, ghép, nói 30 giây</div></div><div class="acts"><a class="btn" href="#review" data-start="struct">Ôn cấu trúc</a></div></div>`:""}
   <div class="dayhead"><h2>${dLab} <span class="muted" style="font-weight:600;font-size:14px">· ${esc(w.phase)}</span></h2>
    <div class="navbtns"><button class="btn sm" data-nav="-1" aria-label="Ngày trước">←</button>${viewDate!==t?'<button class="btn sm" data-nav="0">Hôm nay</button>':""}<button class="btn sm" data-nav="1" aria-label="Ngày sau">→</button></div></div>
   ${rows.length?rows.map(r=>taskCard(r,goal)).join(""):'<div class="card empty">Không có nhiệm vụ cho ngày này.</div>'}
@@ -682,9 +754,10 @@ function bulkCountText(){const n=parseBulk(draft.bulk).length;return n?`Nhận �
 function filteredErrors(){
   const t=todayISO(),q=normTxt(ef.q);
   return state.errors.filter(e=>{
+    if((ef.status==="arch")!==!!e.arch)return false;
     if(ef.type!=="all"&&e.type!==ef.type)return false;
     if(ef.status==="due"&&e.due>t)return false;
-    if(ef.status!=="all"&&ef.status!=="due"&&errStatus(e)!==ef.status)return false;
+    if(ef.status!=="all"&&ef.status!=="due"&&ef.status!=="arch"&&errStatus(e)!==ef.status)return false;
     if(q&&!normTxt(e.wrong+" "+e.right+" "+e.note+" "+e.qtype).includes(q))return false;
     return true;
   }).sort((a,b)=>b.created.localeCompare(a.created)||(b.id>a.id?1:-1));
@@ -699,12 +772,15 @@ function errItem(e){
     <div><label class="f" for="edQtype">Dạng bài</label><select id="edQtype">${qtypeOptions(d.qtype)}</select></div>
     <div class="formfoot" style="align-self:end;justify-content:flex-end"><button class="tlink" data-edreset="${esc(e.id)}" title="Đưa về hộp 0, ôn lại từ hôm nay">Ôn lại từ đầu</button><button class="btn sm" data-edcancel>Huỷ</button><button class="btn sm pri" data-edsave="${esc(e.id)}">Lưu</button></div>
   </div></div>`}
+  if(e.arch)return `<div class="err"><div class="hd"><div class="tmeta" style="margin:0"><span class="pill p-type">${esc(e.type)}</span><span class="mins">${esc(e.qtype)} · lưu trữ ${fmt(e.arch)}</span></div></div>
+   ${pairHTML(e)}${e.note?`<div class="why"><b>Vì sao:</b> ${esc(e.note)}</div>`:""}
+   <div class="ft"><span class="muted">Không ôn nữa</span><span class="acts"><button class="tlink" data-unarch="${esc(e.id)}">Khôi phục để ôn</button><button class="tlink dng" data-del="${esc(e.id)}">${pendingDel===e.id?"Bấm lần nữa để xoá":"Xoá"}</button></span></div></div>`;
   const st=errStatus(e),isDue=e.due<=t;
   return `<div class="err"><div class="hd"><div class="tmeta" style="margin:0"><span class="pill p-type">${esc(e.type)}</span><span class="mins">${esc(e.qtype)} · ${fmt(e.created)}</span></div></div>
    ${pairHTML(e)}
-   ${e.note?`<div class="why"><b>Vì sao:</b> ${esc(e.note)}</div>`:""}
+   ${e.note?`<div class="why"><b>Vì sao:</b> ${esc(e.note)}</div>`:""}${mineHTML(e)}
    <div class="ft"><span>${boxesHTML(e)}${STATUS[st]}${isDue?' · <b style="color:var(--bad)">đến hạn</b>':` · ôn lại ${fmt(e.due)}`}${e.lapses?` · quên ${e.lapses} lần`:""}</span>
-   <span class="acts"><button class="tlink" data-edit="${esc(e.id)}">Sửa</button><button class="tlink dng" data-del="${esc(e.id)}">${pendingDel===e.id?"Bấm lần nữa để xoá":"Xoá"}</button></span></div></div>`;
+   <span class="acts"><button class="tlink" data-arch="${esc(e.id)}" title="Đã thuộc chắc hoặc không cần ôn nữa">Lưu trữ</button><button class="tlink" data-edit="${esc(e.id)}">Sửa</button><button class="tlink dng" data-del="${esc(e.id)}">${pendingDel===e.id?"Bấm lần nữa để xoá":"Xoá"}</button></span></div></div>`;
 }
 function errListHTML(){
   const list=filteredErrors();
@@ -715,7 +791,7 @@ function errListHTML(){
 }
 function renderErrList(){const el=$("#errList");if(el)el.innerHTML=errListHTML();const c=$("#errShown");if(c)c.textContent=filteredErrors().length}
 function vErrors(){
-  const t=todayISO(),E=state.errors;
+  const t=todayISO(),E=live(),nArch=state.errors.length-E.length;
   const cnt={new:0,learning:0,done:0};for(const e of E)cnt[errStatus(e)]++;
   const byType={};for(const e of E)byType[e.type]=(byType[e.type]||0)+1;
   const types=Object.keys(byType).sort((a,b)=>byType[b]-byType[a]);
@@ -723,102 +799,158 @@ function vErrors(){
   const pct=k=>E.length?cnt[k]/E.length*100:0;
   const stChip=(k,l,n)=>`<button class="chip ${ef.status===k?"on":""}" data-est="${k}">${l}<b>${n}</b></button>`;
   return `${reviewCTA(false)}
-  ${E.length?`<div class="card" style="margin-top:12px"><div class="kpi"><div class="lab">Tiến độ ${E.length} lỗi</div></div>
+  ${E.length?`<div class="card" style="margin-top:12px"><div class="kpi"><div class="lab">Đang ôn ${E.length} lỗi${nArch?` · lưu trữ ${nArch}`:""}</div></div>
    <div class="seg" aria-hidden="true"><i class="s-done" style="width:${pct("done")}%"></i><i class="s-learning" style="width:${pct("learning")}%"></i><i class="s-new" style="width:${pct("new")}%"></i></div>
    <div class="hint" style="margin:0 0 10px">Mỗi ngày ôn tối đa: <span class="chips" style="display:inline-flex;vertical-align:middle">${[20,30,40].map(n=>`<button class="chip ${dailyCap()===n?"on":""}" data-daily="${n}">${n} câu</button>`).join("")}</span></div>
    <div class="legend"><span style="--c:var(--ok)">Đã thuộc <b class="mono">${cnt.done}</b></span><span style="--c:var(--acc)">Đang nhớ <b class="mono">${cnt.learning}</b></span><span style="--c:var(--line2)">Mới <b class="mono">${cnt.new}</b></span></div>
    ${types.length?`<div class="hint" style="margin:12px 0 6px">Hay sai nhất (bấm để lọc, rồi có thể ôn riêng nhóm đó):</div><div class="chips">${types.slice(0,6).map(k=>`<button class="chip ${ef.type===k?"on":""}" data-ety="${esc(k)}">${esc(k)}<b>${byType[k]}</b></button>`).join("")}</div>`:""}
   </div>`:""}
+  <details class="card" style="margin-top:12px"><summary><b>Mẫu lỗi của bạn</b> <span class="muted">· ${PATTERNS.length} quy tắc gom từ Sổ lỗi, đọc 2 phút trước khi nói/viết</span></summary>
+   <ol style="margin:10px 0 0;padding-left:20px;line-height:1.55">${PATTERNS.map(([k,v])=>`<li style="margin-bottom:6px"><b>${esc(k)}</b><br><span class="muted">${esc(v)}</span></li>`).join("")}</ol></details>
   <h2>Thêm lỗi</h2>${errForm()}
   <h2>Danh sách <span class="muted mono" style="font-weight:600;font-size:14px" id="errShown">${filteredErrors().length}</span></h2>
   <div class="filters">
    <div class="top"><input class="txt" id="errQ" type="search" placeholder="Tìm trong câu sai, câu đúng, ghi chú…" value="${esc(ef.q)}">
     <select id="errType" style="width:auto" aria-label="Lọc theo loại lỗi"><option value="all">Mọi loại lỗi</option>${ERRTYPES.map(k=>`<option value="${esc(k)}" ${ef.type===k?"selected":""}>${esc(k)}${byType[k]?` (${byType[k]})`:""}</option>`).join("")}</select>
     ${ef.type!=="all"&&byType[ef.type]?`<button class="btn sm" data-start="type">Ôn riêng ${esc(ef.type)} (${byType[ef.type]})</button>`:""}</div>
-   <div class="chips">${stChip("all","Tất cả",E.length)}${stChip("due","Đến hạn",nDue)}${stChip("new","Mới",cnt.new)}${stChip("learning","Đang nhớ",cnt.learning)}${stChip("done","Đã thuộc",cnt.done)}</div>
+   <div class="chips">${stChip("all","Tất cả",E.length)}${stChip("due","Đến hạn",nDue)}${stChip("new","Mới",cnt.new)}${stChip("learning","Đang nhớ",cnt.learning)}${stChip("done","Đã thuộc",cnt.done)}${nArch?stChip("arch","Lưu trữ",nArch):""}</div>
   </div>
   <div class="card" id="errList">${errListHTML()}</div>`;
 }
 
 /* ---------- Phiên ôn ---------- */
-function newSession(ids,label){return {ids:[...ids],i:0,revealed:false,typed:"",seen:new Set(),requeued:new Set(),res:{again:0,hard:0,good:0},missed:[],label}}
+function newSession(ids,label,src){return {src:src||"errors",ids:[...ids],i:0,revealed:false,typed:"",seen:new Set(),requeued:new Set(),res:{again:0,hard:0,good:0},missed:[],label}}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function buildSession(kind){
+  if(kind==="struct"){const d=sDue().sort((a,b)=>a.due.localeCompare(b.due));const g=sGoal();return newSession(shuffle(d.slice(0,g||Math.min(5,d.length))).map(e=>e.id),"Ôn Sổ cấu trúc","structs")}
+  if(kind==="sextra"){return newSession(shuffle(liveS()).slice(0,5).map(e=>e.id),"Luyện thêm cấu trúc","structs")}
   const due=dueErrors();
-  if(kind==="type"){const l=state.errors.filter(e=>e.type===ef.type).sort((a,b)=>a.box-b.box||a.due.localeCompare(b.due));return newSession(l.map(e=>e.id),"Ôn riêng: "+ef.type)}
-  if(kind==="extra"){const p=plan4Today();const pool=due.length?due:state.errors.slice().sort((a,b)=>a.due.localeCompare(b.due));return newSession(pool.slice(0,10).map(e=>e.id),"Ôn thêm")}
-  const p=plan4Today();return newSession(due.slice(0,p.goal||Math.min(10,due.length)).map(e=>e.id),"Ôn hôm nay");
+  if(kind==="type"){const l=live().filter(e=>e.type===ef.type).sort((a,b)=>a.box-b.box||a.due.localeCompare(b.due));return newSession(l.map(e=>e.id),"Ôn riêng: "+ef.type)}
+  if(kind==="extra"){const p=plan4Today();const pool=due.length?due:live().sort((a,b)=>a.due.localeCompare(b.due));return newSession(pool.slice(0,10).map(e=>e.id),"Ôn thêm")}
+  const p=plan4Today();return newSession(shuffle(due.slice(0,p.goal||Math.min(10,due.length))).map(e=>e.id),"Ôn hôm nay · xáo trộn các loại lỗi");
 }
 function currentCard(){
-  while(session&&session.i<session.ids.length){const e=state.errors.find(x=>x.id===session.ids[session.i]);if(e)return e;session.i++}
+  while(session&&session.i<session.ids.length){const e=(session.src==="structs"?state.structs:state.errors).find(x=>x.id===session.ids[session.i]);if(e)return e;session.i++}
   return null;
 }
+function gradesHTML(e){return `<div class="grades">${["again","hard","good"].map(g=>{const s=schedule(e,g);const lab={again:"Quên",hard:"Mang máng",good:"Nhớ chắc"}[g];return `<button class="btn g-${g} ${session.suggest===g?"sug":""}" data-grade="${g}">${lab}<small>${g==="again"?"gặp lại mai":"ôn lại sau "+dayLabel(s.days)}</small></button>`}).join("")}</div>`}
+const MODE_LAB={fix:"Sửa lỗi",why:"Giải thích",make:"Đặt câu mới",say:"Nói to",cue:"Nhớ từ nghĩa",combine:"Ghép 2 cấu trúc",speak:"Nói 30 giây"};
+function rvInput(ph,big){const at=`id="rvIn" class="txt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ hoặc nói to, rồi Enter / bấm Xem đáp án"`;
+  return `<div style="margin-top:14px"><label class="f" for="rvIn">${ph}</label>${big?`<textarea rows="3" ${at}>${esc(session.typed)}</textarea>`:`<input ${at} value="${esc(session.typed)}">`}</div>`}
+function mineHTML(e){return e.mine&&e.mine.length?`<div class="mine"><b>Câu bạn từng đặt:</b>${e.mine.map(x=>`<div>• ${esc(x.t)} <span class="muted">${fmt(x.d)}</span></div>`).join("")}</div>`:""}
 function vReview(){
   if(!session)session=buildSession("due");
+  const S=session.src==="structs";
   const total=session.ids.length;
-  if(!total)return `<div class="rv"><div class="card empty"><b>Không có câu nào cần ôn.</b><br>${state.errors.length?"Bạn đã ôn hết phần đến hạn.":"Sổ lỗi đang trống."}<div style="margin-top:12px"><a class="btn" href="#errors" data-endrev>Về Sổ lỗi</a></div></div></div>`;
+  const back=S?"#structs":"#errors";
+  if(!total)return `<div class="rv"><div class="card empty"><b>Không có câu nào cần ôn.</b><br>${S?"Hết cấu trúc đến hạn hôm nay.":(state.errors.length?"Bạn đã ôn hết phần đến hạn.":"Sổ lỗi đang trống.")}<div style="margin-top:12px"><a class="btn" href="${back}" data-endrev>Quay lại</a></div></div></div>`;
   const e=currentCard();
   if(!e)return vSummary();
-  const pos=Math.min(session.i+1,total);
-  const hasW=!!e.wrong;
-  const ask=hasW?"Câu này sai ở đâu? Tự sửa lại:":"Nhớ lại câu đúng:";
-  const prompt=hasW?esc(e.wrong):(e.note?esc(e.note):`<span class="muted">(${esc(e.type)} · ${esc(e.qtype)})</span>`);
-  let ans="";
-  if(session.revealed){
-    let typed="";
-    if(session.typed.trim()&&e.right){
-      const ok=normTxt(session.typed)===normTxt(e.right);
-      typed=ok?`<div class="typed good">✓ Bạn gõ đúng</div>`:`<div class="typed"><span class="muted">Bạn gõ:</span> ${wordDiff(session.typed,e.right).m} <span class="muted">(đỏ: thừa/sai · xanh: còn thiếu)</span></div>`;
-      session.suggest=ok?"good":"";
-    }else session.suggest="";
-    ans=`<div class="rv-ans">${typed}${pairHTML(e)}${e.note&&hasW?`<div class="why"><b>Vì sao:</b> ${esc(e.note)}</div>`:""}</div>
-    <div class="grades">${["again","hard","good"].map((g,k)=>{const s=schedule(e,g);const lab={again:"Quên",hard:"Mang máng",good:"Nhớ chắc"}[g];return `<button class="btn g-${g} ${session.suggest===g?"sug":""}" data-grade="${g}">${lab}<small>${g==="again"?"gặp lại mai":"ôn lại sau "+dayLabel(s.days)}</small></button>`}).join("")}</div>`;
+  const pos=Math.min(session.i+1,total),t=todayISO();
+  const mode=cardMode(e,session.src),topic=pick(PROMPTS,e.id+t+e.reps);
+  let q="",body="",inp="",ans="";
+  if(S){
+    const other=mode==="combine"?pick(liveS().filter(x=>x.id!==e.id),e.id+t):null;
+    if(mode==="make"){q=`Đặt 1 câu <b>của chính bạn</b> với cấu trúc này, về chủ đề:`;body=`<div class="st-s">${esc(e.s)}</div>${e.m?`<div class="muted">${esc(e.m)}</div>`:""}<div class="topic">${esc(topic)}</div>`;inp=rvInput("Câu của bạn",true)}
+    else if(mode==="cue"){q=`Cấu trúc nào dùng để: <b>${esc(e.m||"(chưa có nghĩa)")}</b>? Nhớ lại cấu trúc rồi đặt 1 câu về:`;body=`<div class="topic">${esc(topic)}</div>`;inp=rvInput("Cấu trúc + câu của bạn",true)}
+    else if(mode==="combine"){q=`Viết <b>1 câu</b> dùng <b>cả hai</b> cấu trúc, về chủ đề:`;body=`<div class="st-s">${esc(e.s)}</div><div class="st-s">+ ${esc(other.s)}</div><div class="topic">${esc(topic)}</div>`;inp=rvInput("Câu ghép của bạn",true)}
+    else{q=`Trả lời to <b>30 giây</b> câu hỏi dưới đây, dùng cấu trúc này <b>ít nhất 2 lần</b> (ghi âm nếu được):`;body=`<div class="st-s">${esc(e.s)}</div><div class="topic">${esc(topic)}</div>`;inp=rvInput("Ghi lại 1 câu hay nhất bạn vừa nói (không bắt buộc)",false)}
+    if(session.revealed){session.suggest="";
+      ans=`<div class="rv-ans">${session.typed.trim()?`<div class="typed"><span class="muted">Câu của bạn:</span> ${esc(session.typed)}</div>`:""}
+      <div class="st-s">${esc(e.s)}</div>${e.m?`<div class="muted">${esc(e.m)}</div>`:""}${e.ex?`<div class="ln-r"><span>${esc(e.ex)}</span></div>`:""}
+      <div class="check"><b>Tự kiểm:</b> đúng khung cấu trúc? · đúng thì, số ít/nhiều? · câu có chi tiết cụ thể (tên, nơi, con số)? · nói lại trôi được không nhìn?</div>${mineHTML(e)}</div>${gradesHTML(e)}`}
+  }else{
+    const hasW=!!e.wrong;
+    if(mode==="fix"){q=hasW?"Câu này sai ở đâu? Tự sửa lại:":"Nhớ lại câu đúng:";body=hasW?esc(e.wrong):(e.note?esc(e.note):`<span class="muted">(${esc(e.type)} · ${esc(e.qtype)})</span>`);if(e.right)inp=rvInput("Gõ câu đúng (không bắt buộc)",false)}
+    else if(mode==="why"){q="Đừng sửa vội. Chỗ nào sai và <b>vì sao</b>? Nói to quy tắc bằng lời của bạn, rồi mới sửa:";body=esc(e.wrong);inp=rvInput("Quy tắc + câu sửa (không bắt buộc)",true)}
+    else if(mode==="make"){q=`Cụm đúng dưới đây: đặt 1 câu <b>mới</b> dùng đúng chỗ này, về chủ đề:`;body=`<div class="ln-r"><span>${esc(e.right)}</span></div><div class="topic">${esc(topic)}</div>`;inp=rvInput("Câu mới của bạn",true)}
+    else{q="Nói to từng cặp, rõ âm khác nhau (dùng ELSA nếu có). Sau đó nghe lại xem có phân biệt được không:";body=esc(e.wrong)}
+    if(session.revealed){
+      let typed="";
+      if(mode==="fix"&&session.typed.trim()&&e.right){const ok=normTxt(session.typed)===normTxt(e.right);
+        typed=ok?`<div class="typed good">✓ Bạn gõ đúng</div>`:`<div class="typed"><span class="muted">Bạn gõ:</span> ${wordDiff(session.typed,e.right).m} <span class="muted">(đỏ: thừa/sai · xanh: còn thiếu)</span></div>`;
+        session.suggest=ok?"good":"";
+      }else{session.suggest="";if(session.typed.trim())typed=`<div class="typed"><span class="muted">Bạn viết:</span> ${esc(session.typed)}</div>`}
+      const pt=mode!=="say"?patternFor(e):null;
+      ans=`<div class="rv-ans">${typed}${pairHTML(e)}${e.note?`<div class="why"><b>Vì sao:</b> ${esc(e.note)}</div>`:""}${pt?`<div class="why"><b>Mẫu lỗi:</b> ${esc(pt[0])}. <span class="muted">${esc(pt[1])}</span></div>`:""}
+      ${mode==="make"?`<div class="check"><b>Tự kiểm:</b> dùng đúng cụm in xanh? · cả câu đúng thì, đúng số ít/nhiều? · nói lại được không nhìn?</div>`:""}${mineHTML(e)}</div>${gradesHTML(e)}`;
+    }
   }
   return `<div class="rv">
-   <div class="rv-top"><a class="btn sm" href="#errors" data-endrev aria-label="Dừng ôn">✕</a><div class="bar"><i style="width:${(session.i)/total*100}%"></i></div><span class="mono mins">${pos}/${total}</span></div>
+   <div class="rv-top"><a class="btn sm" href="${back}" data-endrev aria-label="Dừng ôn">✕</a><div class="bar"><i style="width:${(session.i)/total*100}%"></i></div><span class="mono mins">${pos}/${total}</span></div>
    <div class="card rv-card">
-    <div class="tmeta"><span class="pill p-type">${esc(e.type)}</span><span class="mins">${esc(e.qtype)}</span><span class="mins">${boxesHTML(e)}</span></div>
-    <div class="rv-q">${ask}</div><div class="rv-p">${prompt}</div>
-    ${e.right&&!session.revealed?`<div style="margin-top:14px"><label class="f" for="rvIn">Gõ câu đúng (không bắt buộc)</label><input class="txt" id="rvIn" value="${esc(session.typed)}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ rồi Enter, hoặc bấm Xem đáp án"></div>`:""}
-    ${session.revealed?ans:`<div style="margin-top:14px"><button class="btn pri" data-reveal style="width:100%">Xem đáp án</button></div>`}
+    <div class="tmeta"><span class="pill p-mode">${MODE_LAB[mode]}</span>${S?`<span class="mins">${esc(e.use)}</span>`:`<span class="pill p-type">${esc(e.type)}</span><span class="mins">${esc(e.qtype)}</span>`}<span class="mins">${boxesHTML(e)}</span></div>
+    <div class="rv-q">${q}</div><div class="rv-p">${body}</div>
+    ${session.revealed?ans:`${inp}<div style="margin-top:14px"><button class="btn pri" data-reveal style="width:100%">Xem đáp án</button></div>`}
    </div>
    <div class="keys">${session.revealed?"<kbd>1</kbd> Quên · <kbd>2</kbd> Mang máng · <kbd>3</kbd> Nhớ chắc":"<kbd>Enter</kbd> xem đáp án"} · <kbd>Esc</kbd> dừng</div>
   </div>`;
 }
 function vSummary(){
   const r=session.res,p=plan4Today();
-  const missed=session.missed.map(id=>state.errors.find(e=>e.id===id)).filter(Boolean);
+  const S=session.src==="structs",L=S?state.structs:state.errors;
+  const missed=session.missed.map(id=>L.find(e=>e.id===id)).filter(Boolean);
   return `<div class="rv"><div class="card rv-card">
    <h2 style="margin:0">Xong phiên ôn</h2><div class="muted" style="font-size:14px">${esc(session.label)} · ${session.seen.size} câu</div>
    <div class="sumgrid"><div style="background:var(--okbg);color:var(--ok)"><b>${r.good}</b>Nhớ chắc</div><div style="background:var(--warnbg);color:var(--warn)"><b>${r.hard}</b>Mang máng</div><div style="background:var(--badbg);color:var(--bad)"><b>${r.again}</b>Quên</div></div>
-   ${missed.length?`<div class="hint" style="margin-bottom:6px">Đọc lại một lượt các câu vừa quên (mai sẽ gặp lại):</div><div style="display:grid;gap:10px;margin-bottom:12px">${missed.map(e=>`<div>${pairHTML(e)}${e.note?`<div class="why">${esc(e.note)}</div>`:""}</div>`).join("")}</div>`:""}
-   <div style="display:flex;gap:8px;flex-wrap:wrap">${p.goal>0?`<button class="btn pri" data-start="due">Ôn tiếp ${p.goal} câu</button>`:""}<a class="btn" href="#errors" data-endrev>Về Sổ lỗi</a><a class="btn" href="#today" data-endrev>Về Hôm nay</a></div>
+   ${missed.length?`<div class="hint" style="margin-bottom:6px">Đọc lại một lượt các câu vừa quên (mai sẽ gặp lại):</div><div style="display:grid;gap:10px;margin-bottom:12px">${missed.map(e=>S?`<div><div class="st-s">${esc(e.s)}</div>${e.ex?`<div class="ln-r"><span>${esc(e.ex)}</span></div>`:""}</div>`:`<div>${pairHTML(e)}${e.note?`<div class="why">${esc(e.note)}</div>`:""}</div>`).join("")}</div>`:""}
+   <div style="display:flex;gap:8px;flex-wrap:wrap">${S?(sGoal()>0?`<button class="btn pri" data-start="struct">Ôn tiếp ${sGoal()} cấu trúc</button>`:""):(p.goal>0?`<button class="btn pri" data-start="due">Ôn tiếp ${p.goal} câu</button>`:"")}<a class="btn" href="${S?"#structs":"#errors"}" data-endrev>${S?"Về Sổ cấu trúc":"Về Sổ lỗi"}</a><a class="btn" href="#today" data-endrev>Về Hôm nay</a></div>
   </div></div>`;
 }
 function grade(g){
   const e=currentCard();if(!e)return;
   const t=todayISO(),s=schedule(e,g);
-  const first=!session.seen.has(e.id);
+  const first=!session.seen.has(e.id),mode=cardMode(e,session.src);
+  if(session.typed.trim()&&mode!=="fix"){e.mine=(e.mine||[]).concat({d:t,t:session.typed.trim().slice(0,300)}).slice(-3)}
   e.box=s.box;e.due=addDays(t,s.days);e.last=t;e.reps++;
   if(g==="again"){e.lapses++;if(!session.requeued.has(e.id)){session.requeued.add(e.id);session.ids.push(e.id)}if(!session.missed.includes(e.id))session.missed.push(e.id)}
-  if(first){session.seen.add(e.id);session.res[g]++;const l=state.log[t]||(state.log[t]={n:0,ok:0});l.n++;if(g==="good")l.ok++}
+  if(first){session.seen.add(e.id);session.res[g]++;const LG=session.src==="structs"?state.slog:state.log;const l=LG[t]||(LG[t]={n:0,ok:0});l.n++;if(g==="good")l.ok++}
   session.i++;session.revealed=false;session.typed="";
   changed();render();
   const inp=$("#rvIn");if(inp)inp.focus();
 }
 function reveal(){if(!session||session.revealed)return;const inp=$("#rvIn");if(inp)session.typed=inp.value;session.revealed=true;render();if(document.activeElement)document.activeElement.blur()}
 
+
+/* ---------- Sổ cấu trúc ---------- */
+const sdraft={s:"",m:"",ex:"",use:"Cả hai",edit:null,show:"live"};
+function structItem(e){
+  const t=todayISO(),isDue=e.due<=t;
+  return `<div class="err"><div class="hd"><div class="tmeta" style="margin:0"><span class="pill p-type">${esc(e.use)}</span><span class="mins">${fmt(e.created)}${e.arch?" · lưu trữ "+fmt(e.arch):""}</span></div></div>
+   <div class="st-s">${esc(e.s)}</div>${e.m?`<div class="muted" style="font-size:14px">${esc(e.m)}</div>`:""}${e.ex?`<div class="ln-r"><span>${esc(e.ex)}</span></div>`:""}${mineHTML(e)}
+   <div class="ft"><span>${e.arch?'<span class="muted">Không ôn nữa</span>':`${boxesHTML(e)}${STATUS[errStatus(e)]}${isDue?' · <b style="color:var(--bad)">đến hạn</b>':` · ôn lại ${fmt(e.due)}`}`}</span>
+   <span class="acts">${e.arch?`<button class="tlink" data-sunarch="${esc(e.id)}">Khôi phục</button>`:`<button class="tlink" data-sarch="${esc(e.id)}">Lưu trữ</button>`}<button class="tlink" data-sedit="${esc(e.id)}">Sửa</button><button class="tlink dng" data-sdel="${esc(e.id)}">${pendingDel===e.id?"Bấm lần nữa để xoá":"Xoá"}</button></span></div></div>`;
+}
+function vStructs(){
+  const L=liveS(),nA=state.structs.length-L.length,d=sDue().length,g=sGoal();
+  const list=(sdraft.show==="arch"?state.structs.filter(e=>e.arch):L).slice().sort((a,b)=>b.created.localeCompare(a.created));
+  const ed=sdraft.edit;
+  return `<div class="card rv-hero"><div><div class="kpi"><div class="lab">Sổ cấu trúc hôm nay</div></div><div class="big mono">${g>0?`${g} cấu trúc`:(d?"Đủ rồi":"Xong")}</div><div class="sub">Mỗi lần ôn là một thử thách khác: đặt câu theo chủ đề → nhớ cấu trúc từ nghĩa → ghép 2 cấu trúc → nói 30 giây. Câu bạn tự đặt được lưu lại để thấy tiến bộ.</div></div>
+   <div class="acts">${g>0?`<button class="btn pri" data-start="struct">Bắt đầu ôn</button>`:""}${L.length?`<button class="btn" data-start="sextra">Luyện thêm 5</button>`:""}</div></div>
+  <h2>${ed?"Sửa cấu trúc":"Thêm cấu trúc"}</h2>
+  <form class="card" id="stForm"><div class="form">
+   <div class="full"><label class="f" for="sS">Cấu trúc (khung, có chỗ trống)</label><input class="txt" id="sS" value="${esc(sdraft.s)}" placeholder="vd. It is + adj + for sb + to V"></div>
+   <div class="full"><label class="f" for="sM">Dùng khi nào? (tiếng Việt, ngắn)</label><input class="txt" id="sM" value="${esc(sdraft.m)}" placeholder="vd. nói việc gì khó/dễ với ai"></div>
+   <div class="full"><label class="f" for="sEx">Một câu ví dụ <span class="muted">(nên là câu về chính bạn)</span></label><input class="txt" id="sEx" value="${esc(sdraft.ex)}" placeholder="vd. It is hard for me to wake up early in winter."></div>
+   <div><label class="f">Dùng cho</label><div class="chips">${["Nói","Viết","Cả hai"].map(u=>`<button type="button" class="chip ${sdraft.use===u?"on":""}" data-suse="${u}">${u}</button>`).join("")}</div></div>
+   <div class="formfoot" style="align-self:end">${ed?'<button type="button" class="btn sm" data-scancel>Huỷ</button>':'<span class="hint">Ôn lần đầu ngay hôm nay</span>'}<button class="btn pri" type="submit">${ed?"Lưu thay đổi":"Lưu cấu trúc"}</button></div>
+  </div></form>
+  <h2>Danh sách <span class="muted mono" style="font-weight:600;font-size:14px">${list.length}</span></h2>
+  <div class="filters"><div class="chips"><button class="chip ${sdraft.show==="live"?"on":""}" data-sshow="live">Đang ôn<b>${L.length}</b></button>${nA?`<button class="chip ${sdraft.show==="arch"?"on":""}" data-sshow="arch">Lưu trữ<b>${nA}</b></button>`:""}</div></div>
+  <div class="card">${list.length?list.map(structItem).join(""):'<div class="empty">Chưa có cấu trúc nào. Gặp một khung câu hay trong bài mẫu hoặc bản chữa → thêm vào đây.</div>'}</div>`;
+}
 /* ---------- Phương pháp ---------- */
 function vMethods(){
   return `<h2 style="margin-top:4px">Phương pháp theo từng điểm yếu</h2>`+METHODS.map(m=>`<div class="card method"><h3>${esc(m.k)}</h3><span class="prob">${esc(m.p)}</span><div class="row"><b>Cách luyện</b><div>${esc(m.h)}</div></div><div class="row"><b>Khung / mẹo thi</b><div>${esc(m.t)}</div></div></div>`).join("");
 }
 
 /* ---------- khung render ---------- */
-const VIEWS={today:vToday,plan:vPlan,scores:vScores,errors:vErrors,methods:vMethods,review:vReview};
+const VIEWS={today:vToday,plan:vPlan,scores:vScores,errors:vErrors,structs:vStructs,methods:vMethods,review:vReview};
 function current(){const h=location.hash.replace("#","");return VIEWS[h]?h:"today"}
 function render(){
   const v=current();
-  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="review"&&a.dataset.v==="errors")));
-  const g=plan4Today().goal;$("#navDue").textContent=g>0?g:"";
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="review"&&a.dataset.v===(session&&session.src==="structs"?"structs":"errors"))));
+  const g=plan4Today().goal;$("#navDue").textContent=g>0?g:"";const sg=sGoal();$("#navSDue").textContent=sg>0?sg:"";
   const openWeeks=[...document.querySelectorAll("details.week")].map(d=>d.open);
   const y=window.scrollY;const ae=document.activeElement;const fid=ae&&ae.id&&$("#app").contains(ae)?ae.id:null;
   let sel=null;try{if(fid)sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}
@@ -854,6 +986,7 @@ document.addEventListener("input",e=>{
   else if(t.id==="fBulk"){draft.bulk=t.value;const c=$("#bulkCount");if(c)c.innerHTML=bulkCountText()}
   else if(t.id==="errQ"){ef.q=t.value;ef.limit=40;renderErrList()}
   else if(t.id==="rvIn"&&session)session.typed=t.value;
+  else if(t.id==="sS")sdraft.s=t.value;else if(t.id==="sM")sdraft.m=t.value;else if(t.id==="sEx")sdraft.ex=t.value;
   else if(editDraft&&t.id==="edWrong")editDraft.wrong=t.value;
   else if(editDraft&&t.id==="edRight")editDraft.right=t.value;
   else if(editDraft&&t.id==="edNote")editDraft.note=t.value;
@@ -877,6 +1010,17 @@ document.addEventListener("click",e=>{
   if(c("[data-edcancel]")){editId=null;editDraft=null;renderErrList();return}
   if(n=c("[data-edsave]")){const x=state.errors.find(z=>z.id===n.dataset.edsave);if(x&&editDraft){Object.assign(x,{wrong:editDraft.wrong.trim(),right:editDraft.right.trim(),note:editDraft.note.trim(),type:editDraft.type,qtype:editDraft.qtype});changed()}editId=null;editDraft=null;render();toast("Đã lưu thay đổi");return}
   if(n=c("[data-edreset]")){const x=state.errors.find(z=>z.id===n.dataset.edreset);if(x){x.box=0;x.due=todayISO();changed()}editId=null;editDraft=null;render();toast("Câu này sẽ được ôn lại từ hôm nay");return}
+  if(n=c("[data-suse]")){sdraft.use=n.dataset.suse;n.parentElement.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===n));return}
+  if(n=c("[data-sshow]")){sdraft.show=n.dataset.sshow;render();return}
+  if(c("[data-scancel]")){Object.assign(sdraft,{s:"",m:"",ex:"",use:"Cả hai",edit:null});render();return}
+  if(n=c("[data-sedit]")){const x=state.structs.find(z=>z.id===n.dataset.sedit);if(x){Object.assign(sdraft,{s:x.s,m:x.m,ex:x.ex,use:x.use,edit:x.id});render();window.scrollTo(0,0);$("#sS")?.focus()}return}
+  if(n=c("[data-sarch]")){const x=state.structs.find(z=>z.id===n.dataset.sarch);if(x){x.arch=todayISO();changed();render();toast("Đã lưu trữ cấu trúc")}return}
+  if(n=c("[data-sunarch]")){const x=state.structs.find(z=>z.id===n.dataset.sunarch);if(x){x.arch="";x.due=todayISO();changed();render();toast("Đã khôi phục: ôn từ hôm nay")}return}
+  if(n=c("[data-sdel]")){const id=n.dataset.sdel;clearTimeout(pendingDelTimer);
+    if(pendingDel===id){state.structs=state.structs.filter(x=>x.id!==id);pendingDel=null;changed();render();toast("Đã xoá");return}
+    pendingDel=id;render();pendingDelTimer=setTimeout(()=>{pendingDel=null;render()},3500);return}
+  if(n=c("[data-arch]")){const x=state.errors.find(z=>z.id===n.dataset.arch);if(x){x.arch=todayISO();changed();render();toast("Đã lưu trữ: không ôn câu này nữa")}return}
+  if(n=c("[data-unarch]")){const x=state.errors.find(z=>z.id===n.dataset.unarch);if(x){x.arch="";x.due=todayISO();changed();render();toast("Đã khôi phục: câu này sẽ ôn từ hôm nay")}return}
   if(n=c("[data-del]")){const id=n.dataset.del;clearTimeout(pendingDelTimer);
     if(pendingDel===id){state.errors=state.errors.filter(x=>x.id!==id);pendingDel=null;changed();render();toast("Đã xoá");return}
     pendingDel=id;renderErrList();pendingDelTimer=setTimeout(()=>{pendingDel=null;renderErrList()},3500);return}
@@ -887,6 +1031,12 @@ document.addEventListener("click",e=>{
   if(c("#btnImport")){$("#impFile").click();return}
 });
 document.addEventListener("submit",e=>{
+  if(e.target.id==="stForm"){e.preventDefault();
+    if(!sdraft.s.trim()){toast("Nhập khung cấu trúc");$("#sS")?.focus();return}
+    const v={s:sdraft.s.trim(),m:sdraft.m.trim(),ex:sdraft.ex.trim(),use:sdraft.use};
+    if(sdraft.edit){const x=state.structs.find(z=>z.id===sdraft.edit);if(x)Object.assign(x,v);toast("Đã lưu thay đổi")}
+    else{state.structs.push(normStruct({...v,due:todayISO()}));toast("Đã lưu · ôn ngay hôm nay")}
+    Object.assign(sdraft,{s:"",m:"",ex:"",use:"Cả hai",edit:null});changed();render();$("#sS")?.focus();return}
   if(e.target.id!=="errForm")return;e.preventDefault();
   const t=todayISO();
   const mk=x=>({id:uid(),created:t,qtype:prefs.qtype,type:prefs.type,wrong:x.wrong.trim(),right:x.right.trim(),note:(x.note||"").trim(),box:0,due:addDays(t,1),last:"",reps:0,lapses:0});
@@ -901,9 +1051,9 @@ document.addEventListener("keydown",e=>{
   const t=e.target;
   if(t&&t.closest&&t.closest("#errForm")&&e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();$("#errForm").requestSubmit();return}
   if(current()!=="review"||!session)return;
-  if(t&&t.id==="rvIn"){if(e.key==="Enter"){e.preventDefault();reveal()}else if(e.key==="Escape"){t.blur()}return}
+  if(t&&t.id==="rvIn"){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();reveal()}else if(e.key==="Escape"){t.blur()}return}
   if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
-  if(e.key==="Escape"){session=null;location.hash="errors";return}
+  if(e.key==="Escape"){const b=session.src==="structs"?"structs":"errors";session=null;location.hash=b;return}
   if(!currentCard())return;
   if(!session.revealed&&(e.key==="Enter"||e.key===" ")){e.preventDefault();reveal();return}
   if(session.revealed){const g={"1":"again","2":"hard","3":"good"}[e.key];if(g){e.preventDefault();grade(g)}}
